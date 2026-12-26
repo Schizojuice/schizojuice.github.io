@@ -1,98 +1,673 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AshHaven</title>
-    <link rel="icon" href="/images/logo.png" type="image/png">
-    <link rel="stylesheet" href="/styles.css">
-    <meta property="og:title" content="AshHaven" />
-    <meta property="og:description" content="Welcome to AshHaven!" />
-    <meta property="og:url" content="https://ashhaven.com/" />
-    <meta property="og:image" content="https://ashhaven.com/images/logo.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="AshHaven" />
-    <meta name="theme-color" content="#7800ff" />
-    <style>
-        html,
-        body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            background-color: #1a1a1a;
-            background-image: url('/images/background.jpg');
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-position: center;
-            background-attachment: fixed;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schizojuice™ | Gas-N-Go</title>
+<meta name="description" content="Welcome to Gas-N-Go, home of Schizojuice and your favorite rest stop. Open 24 hours. Please don't drink the juice.">
+<meta property="og:title" content="Schizojuice™ | Gas-N-Go">
+<meta property="og:url" content="https://schizojuice.rest/">
+<meta property="og:image" content="https://schizojuice.rest/assets/icon.png">
+<meta property="og:description" content="Open 24 hours. Please don't drink the juice.">
+<meta name="theme-color" content="#05030a">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/station.css">
+<link rel="stylesheet" href="css/cartons.css">
+<link rel="stylesheet" href="css/store.css">
 </head>
-
 <body>
-    <div class="sidebar" id="sidebar">
-        <ul>
-            <li> <a href="/about/" class="menu-item">About</a></li>
-            <li> <a href="/author/" class="menu-item">About the Author</a></li>
-            <li> <a href="/ashhaven/" class="menu-item">AshHaven Roleplay Server</a></li>
-        </ul>
+
+<!-- ============ OUTSIDE ============ -->
+<main class="view" id="view-out"><div class="sizer">
+<div class="scene" id="scene">
+ <div class="world" id="world">
+  <!-- sky -->
+  <div class="sky"></div>
+  <div id="stars"></div>
+  <div class="abs sun" id="sun"></div>
+  <div class="abs moon" id="moon"></div>
+  <div class="abs clouds">
+    <div class="cloud" style="top:120px;width:260px;--d:420s;--dl:-120s"></div><div class="cloud" style="top:138px;width:380px;--d:420s;--dl:-112s"></div>
+    <div class="cloud" style="top:210px;width:300px;--d:560s;--dl:-390s"></div><div class="cloud" style="top:70px;width:220px;--d:500s;--dl:-300s"></div>
+    <div class="cloud" style="top:86px;width:320px;--d:500s;--dl:-292s"></div>
+  </div>
+  <svg class="abs hills" viewBox="0 0 1280 80" preserveAspectRatio="none">
+    <path d="M0 60 L90 38 L170 52 L260 28 L360 50 L470 34 L560 55 L660 40 L760 58 L880 30 L990 48 L1080 36 L1180 52 L1280 40 L1280 80 L0 80Z" style="fill:var(--hill1)"/>
+    <path d="M0 70 L140 58 L300 66 L420 56 L600 68 L780 60 L940 70 L1120 58 L1280 66 L1280 80 L0 80Z" style="fill:var(--hill2)"/>
+  </svg>
+
+  <!-- ground, road, fog -->
+  <div class="abs ground"></div>
+  <svg class="abs road" viewBox="0 0 1280 720">
+    <polygon points="1135,430 1175,430 1560,720 870,720" style="fill:var(--road)"/>
+    <polygon points="1135,430 1138,430 876,720 870,720" fill="#3a3830" opacity=".6"/>
+    <g fill="#bfa64a" opacity=".55">
+      <polygon points="1154,440 1156,440 1157,447 1155,447"/>
+      <polygon points="1158,470 1161,470 1163,486 1160,486"/>
+      <polygon points="1167,520 1172,520 1176,548 1171,548"/>
+      <polygon points="1183,600 1191,600 1198,650 1189,650"/>
+      <polygon points="1205,700 1216,700 1222,720 1210,720"/>
+    </g>
+    <!-- telephone poles -->
+    <g stroke="#0a080e" stroke-width="3">
+      <line x1="1215" y1="438" x2="1215" y2="408"/><line x1="1207" y1="412" x2="1223" y2="412" stroke-width="2"/>
+      <line x1="1262" y1="462" x2="1262" y2="390" stroke-width="5"/><line x1="1246" y1="398" x2="1278" y2="398"/>
+    </g>
+    <path d="M1150 418 Q1185 418 1209 412 Q1236 410 1250 398 M1150 422 Q1188 424 1221 412 Q1250 412 1276 398" stroke="#0a080e" stroke-width="1.2" fill="none"/>
+  </svg>
+  <div class="abs lot"></div>
+  <div class="abs fog"></div>
+
+  <!-- store -->
+  <div class="abs winglow light"></div>
+  <div class="abs store">
+    <div class="bricks"></div>
+    <div class="abs martsign">GAS-N-GO</div>
+    <div class="abs window" id="win">
+      <div class="shelf" style="top:34px"></div><div class="shelf" style="top:58px"></div><div class="shelf" style="top:80px"></div>
+      <div class="winfig" id="winfig"><div class="h"></div><div class="b"></div><div class="e"><i></i><i></i></div></div>
+      <div class="poster">HAVE<br>YOU</div>
+      <div class="abs open" id="open">OPEN</div>
     </div>
-    <div class="banner">
-        <div class="logo">
-            <img src="/images/logo.png" alt="Logo" class="logo-img">
-            <h1 class="site-name"><a href="/" style="color: #fff;">AshHaven</a></h1>
-        </div>
-        <div class="button-container">
-            <button onclick="toggleSidebar()" style="color: white; background-color: transparent;">≡</button>
-        </div>
-    </div>
-    <div class="header-container">
-    </div>
+    <a class="abs door hot" href="#/inside" aria-label="Go inside"><span class="note">BACK IN<br>5 MIN</span></a>
+  </div>
 
-    <div class="container">
+  <!-- vending machine (never turns off) -->
+  <div class="abs vendglow"></div>
+  <a class="abs vend hot" href="#/juice" aria-label="Juice vending machine"><div class="face"><div class="logo">SCHIZO<br>JUICE</div></div><div class="btns"></div><div class="slot"></div></a>
 
-        <header class="header">
-            <h1>Welcome to AshHaven!</h1>
-        </header>
+  <!-- canopy -->
+  <div class="abs pillar" style="left:252px"></div>
+  <div class="abs pillar" style="left:632px"></div>
+  <div class="abs island" style="left:308px"></div>
+  <div class="abs island" style="left:492px"></div>
+  <button class="abs pump hot" id="pump2" aria-label="Pump 2" style="left:334px"><div class="scr">0.00</div><div class="num">2</div><div class="stripe"></div></button>
+  <div class="abs hose" style="left:376px"></div>
+  <button class="abs pump hot" id="pump3" aria-label="Pump 3, out of order" style="left:518px"><div class="scr">-.--</div><div class="num">3</div><div class="stripe"></div><div class="ooo">OUT OF ORDER</div></button>
+  <div class="abs hose" style="left:560px"></div>
 
-        <div class="container">
-            <h2 class="category-header"><a href="stories/" style="color:#8d1ed2;">AshHaven Posts</a></h2>
+  <div class="abs pool light L1" style="left:290px"></div>
+  <div class="abs pool light L2" style="left:450px"></div>
+  <div class="abs pool light L3" style="left:610px"></div>
+  <div class="abs cone light L1" style="left:290px"></div>
+  <div class="abs cone light L2" style="left:450px"></div>
+  <div class="abs cone light L3" style="left:610px"></div>
 
-            <hr />
-            <h2 class="category-header"><a href="writing/" style="color:#8d1ed2;">Creative Writing Posts</a></h2>
+  <div class="abs fascia"><span>GAS-N-GO</span><small id="slogan">OPEN 24 HRS*  ·  *3AM ONLY</small></div>
+  <div class="abs under"></div>
+  <div class="abs panel light L1" style="left:255px"></div>
+  <div class="abs panel light L2" style="left:415px"></div>
+  <div class="abs panel light L3" style="left:575px"></div>
+  <div id="moths"></div>
 
-            <hr />
-            <h2 class="category-header"><a href="blog/" style="color:#8d1ed2;">Blog Posts</a></h2>
+  <!-- price sign -->
+  <div class="abs signpole"></div>
+  <button class="abs sign hot" id="pricesign" aria-label="Price sign">
+    <div class="head">GAS-N-G<span class="dead">O</span></div>
+    <div class="row"><span>UNL</span><span class="led">1.56</span></div>
+    <div class="row"><span>DSL</span><span class="led">1.49</span></div>
+    <div class="row"><span>JUICE</span><span class="led" id="juice">?.??</span></div>
+  </button>
 
-            <hr />
-            <h2 class="category-header"><a href="characters/" style="color:#8d1ed2;">Character Posts</a></h2>
+  <!-- darkness for blackouts, then the figure on top of it -->
+  <div class="abs darkness"></div>
+  <div class="fig" id="fig"><div class="h"></div><div class="b"></div><div class="e"><i></i><i></i></div></div>
 
-            <hr />
-            <h2 class="category-header"><a href="warframe/" style="color:#8d1ed2;">Warframe Tools</a></h2>
+ </div>
+</div>
+</div></main>
 
-            <hr />
-            <h2 class="category-header"><a href="dbd/" style="color:#8d1ed2;">Dead by Daylight Tools</a></h2>
-        </div>
+<!-- ============ INSIDE ============ -->
+<main class="view" id="view-in" hidden><div class="sizer">
+<div class="scene room" id="room">
+  <svg class="backdrop" viewBox="0 0 1280 720" aria-hidden="true">
+    <defs>
+      <linearGradient id="wall" x2="0" y2="1"><stop offset="0" stop-color="#e9ffdc"/><stop offset="1" stop-color="#b9dfae"/></linearGradient>
+      <linearGradient id="shade" x2="0" y2="1"><stop offset="0" stop-color="#1d0f2e" stop-opacity=".45"/><stop offset="1" stop-color="#1d0f2e" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1280" height="490" fill="url(#wall)"/>
+    <rect y="74" width="1280" height="20" fill="#6abf2a"/><rect y="94" width="1280" height="5" fill="#3f7314"/>
+    <rect width="1280" height="46" fill="#8fae88"/><rect y="42" width="1280" height="5" fill="#1d0f2e"/>
+    <g fill="#fffff0" stroke="#1d0f2e" stroke-width="4"><rect x="170" y="14" width="230" height="16" rx="5"/><rect x="530" y="14" width="230" height="16" rx="5"/><rect class="badtube" x="890" y="14" width="230" height="16" rx="5"/></g>
+    <!-- shelves behind the counter -->
+    <g>
+      <rect x="652" y="294" width="410" height="12" fill="#7da77a" stroke="#1d0f2e" stroke-width="3"/>
+      <g stroke="#1d0f2e" stroke-width="3">
+        <rect x="664" y="254" width="26" height="40" fill="#ff8a8a"/><rect x="694" y="262" width="22" height="32" fill="#e9e7df"/><rect x="720" y="250" width="28" height="44" fill="#7a3cc9"/>
+        <rect x="752" y="266" width="34" height="28" fill="#f2d43a"/><rect x="790" y="256" width="20" height="38" fill="#5cc9e2"/><rect x="1010" y="252" width="26" height="42" fill="#c8ff7a"/><rect x="1038" y="264" width="20" height="30" fill="#ff9a7a"/>
+      </g>
+    </g>
+    <!-- floor -->
+    <rect y="480" width="1280" height="240" fill="#cfd8c4"/>
+    <g fill="#8c7fa3"><path d="M-35 484L14 484L-61 506L-115 506ZM62 484L110 484L47 506L-7 506ZM158 484L206 484L154 506L100 506ZM254 484L303 484L262 506L208 506ZM351 484L399 484L370 506L316 506ZM447 484L495 484L478 506L424 506ZM544 484L592 484L586 506L532 506ZM640 484L688 484L694 506L640 506ZM736 484L785 484L802 506L748 506ZM833 484L881 484L910 506L856 506ZM929 484L977 484L1018 506L964 506ZM1026 484L1074 484L1126 506L1072 506ZM1122 484L1170 484L1233 506L1180 506ZM1218 484L1266 484L1341 506L1287 506ZM47 506L100 506L22 536L-40 536ZM154 506L208 506L146 536L84 536ZM262 506L316 506L269 536L207 536ZM370 506L424 506L393 536L331 536ZM478 506L532 506L516 536L455 536ZM586 506L640 506L640 536L578 536ZM694 506L748 506L764 536L702 536ZM802 506L856 506L887 536L825 536ZM910 506L964 506L1011 536L949 536ZM1018 506L1072 506L1134 536L1073 536ZM1126 506L1180 506L1258 536L1196 536ZM1233 506L1287 506L1382 536L1320 536ZM22 536L84 536L-15 578L-88 578ZM146 536L207 536L130 578L58 578ZM269 536L331 536L276 578L203 578ZM393 536L455 536L422 578L349 578ZM516 536L578 536L567 578L494 578ZM640 536L702 536L713 578L640 578ZM764 536L825 536L858 578L786 578ZM887 536L949 536L1004 578L931 578ZM1011 536L1073 536L1150 578L1077 578ZM1134 536L1196 536L1295 578L1222 578ZM1258 536L1320 536L1441 578L1368 578ZM-15 578L58 578L-64 636L-152 636ZM130 578L203 578L112 636L24 636ZM276 578L349 578L288 636L200 636ZM422 578L494 578L464 636L376 636ZM567 578L640 578L640 636L552 636ZM713 578L786 578L816 636L728 636ZM858 578L931 578L992 636L904 636ZM1004 578L1077 578L1168 636L1080 636ZM1150 578L1222 578L1344 636L1256 636ZM-64 636L24 636L-130 720L-240 720ZM112 636L200 636L90 720L-20 720ZM288 636L376 636L310 720L200 720ZM464 636L552 636L530 720L420 720ZM640 636L728 636L750 720L640 720ZM816 636L904 636L970 720L860 720ZM992 636L1080 636L1190 720L1080 720ZM1168 636L1256 636L1410 720L1300 720Z"/></g>
+    <rect y="480" width="1280" height="70" fill="url(#shade)"/>
+    <rect y="470" width="1280" height="14" fill="#5a9a1f" stroke="#1d0f2e" stroke-width="4"/>
+    <g fill="#1d0f2e" opacity=".3"><ellipse cx="412" cy="532" rx="136" ry="14"/><ellipse cx="573" cy="562" rx="52" ry="11"/><ellipse cx="850" cy="604" rx="240" ry="16"/><ellipse cx="205" cy="668" rx="64" ry="10"/></g>
+  </svg>
 
+  <!-- the way out -->
+  <a class="item exit" href="#/" style="left:34px;top:142px;width:140px;height:362px">
+    <span class="glass" aria-hidden="true"><i class="hill"></i><i class="lotline"></i>
+      <svg id="doorfig" viewBox="0 0 60 150"><circle cx="30" cy="22" r="19" fill="#030205"/><path d="M0 150V66Q0 38 30 38T60 66V150Z" fill="#030205"/><circle cx="23" cy="21" r="3.4" fill="#fff"/><circle cx="37" cy="21" r="3.4" fill="#fff"/></svg></span>
+    <svg viewBox="0 0 140 362" aria-hidden="true"><g fill="none" stroke="#1d0f2e" stroke-width="5"><path fill="#6b6478" fill-rule="evenodd" d="M4 4H136V360H4ZM20 20V340H120V20Z"/></g>
+      <rect x="26" y="186" width="88" height="11" rx="5" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="4"/>
+      <g transform="rotate(-4 70 84)"><rect x="37" y="62" width="66" height="42" fill="#fffdf0" stroke="#1d0f2e" stroke-width="3"/><text x="70" y="80" text-anchor="middle" font-size="15" fill="#1d0f2e" id="flip1">OPEN</text><text x="70" y="96" text-anchor="middle" font-size="10" fill="#c4001a">on your side</text></g></svg>
+    <span class="hint">Leave</span>
+  </a>
 
-        <footer class="footer">
-            &copy; <a>2026 Ashhaven</a>
-        </footer>
-    </div>
+  <a class="item" href="#/missing" style="left:192px;top:176px;width:92px;height:124px">
+    <svg viewBox="0 0 92 124" aria-hidden="true"><g transform="rotate(-3 46 62)"><rect x="6" y="10" width="80" height="106" fill="#f4ffe6" stroke="#1d0f2e" stroke-width="4"/><rect x="30" y="3" width="32" height="13" fill="#b8ec6a"/><text x="46" y="34" text-anchor="middle" font-size="22" fill="#1d0f2e">MISSING</text><rect x="17" y="40" width="58" height="54" fill="#8b8b8b" stroke="#1d0f2e" stroke-width="3"/>
+      <g class="posterfig"><circle cx="46" cy="60" r="11" fill="#1d0f2e"/><path d="M27 93Q27 71 46 71T65 93Z" fill="#1d0f2e"/><circle cx="42" cy="59" r="2.4" fill="#fff"/><circle cx="50" cy="59" r="2.4" fill="#fff"/></g><text x="46" y="110" text-anchor="middle" font-size="17" fill="#c4001a">???</text></g></svg>
+    <span class="hint">Have you seen me?</span>
+  </a>
 
-    <script>
-        function toggleSidebar() {
-            var sidebar = document.getElementById('sidebar');
-            sidebar.classList.toggle('open');
-        }
+  <a class="item cooler" href="#/juice" style="left:300px;top:118px;width:224px;height:412px">
+    <svg viewBox="0 0 224 412" aria-hidden="true"><defs><linearGradient id="cold" x2="0" y2="1"><stop offset="0" stop-color="#f0ffe0"/><stop offset="1" stop-color="#b6ff6a"/></linearGradient></defs>
+      <rect x="4" y="4" width="216" height="404" rx="8" fill="#2b1742" stroke="#1d0f2e" stroke-width="6"/>
+      <text x="112" y="46" text-anchor="middle" font-size="39" letter-spacing="1" fill="#c8ff7a" class="rgbtext">SCHIZOJUICE</text>
+      <rect x="20" y="62" width="184" height="294" fill="url(#cold)" stroke="#1d0f2e" stroke-width="5"/>
+      <g id="coolerstock"></g>
+      <path d="M40 66L20 150V66ZM92 66L22 340V250L70 66Z" fill="#fff" opacity=".35"/>
+      <rect x="194" y="170" width="9" height="92" rx="4" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="3"/>
+      <g stroke="#1d0f2e" stroke-width="5"><path d="M26 374H198M26 388H198"/></g></svg>
+    <span class="hint">The juice</span>
+  </a>
 
-        // Dyslexic Font Toggle Functionality
-        document.getElementById('toggleFont').addEventListener('click', function () {
-            const contentElement = document.querySelector('.content');
-            contentElement.classList.toggle('dyslexic-font');
-        });
-    </script>
+  <a class="item" href="#/capsules" style="left:530px;top:340px;width:86px;height:224px">
+    <svg viewBox="0 0 86 224" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="5"><path d="M37 160H49V206H37Z" fill="#6b6478"/><path d="M18 220Q18 204 43 204T68 220Z" fill="#c4001a"/><circle cx="43" cy="56" r="39" fill="#eafcff"/>
+      <g stroke-width="3"><circle cx="26" cy="74" r="10" fill="#ff3fa4"/><circle cx="46" cy="80" r="10" fill="#c8ff7a"/><circle cx="63" cy="69" r="10" fill="#3fe8ff"/><circle cx="36" cy="58" r="10" fill="#f2d43a"/><circle cx="55" cy="52" r="10" fill="#7a3cc9"/></g>
+      <path d="M26 16H60V8Q43 0 26 8Z" fill="#d8182e"/><path d="M10 92H76L70 164H16Z" fill="#d8182e"/><circle cx="43" cy="116" r="11" fill="#e9e7df"/><path d="M36 116H50"/><rect x="30" y="136" width="26" height="18" rx="4" fill="#1d0f2e"/></g><path d="M20 38Q26 26 38 24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+    <span class="hint">Emote capsules, 25¢</span>
+  </a>
+
+  <a class="item" href="#/tv" style="left:654px;top:104px;width:182px;height:140px">
+    <svg viewBox="0 0 182 140" aria-hidden="true"><path d="M91 0V20" stroke="#1d0f2e" stroke-width="12"/><rect x="4" y="14" width="174" height="120" rx="12" fill="#4a4357" stroke="#1d0f2e" stroke-width="6"/><rect x="18" y="27" width="122" height="94" rx="14" fill="#0b0712" stroke="#1d0f2e" stroke-width="4"/><circle cx="159" cy="46" r="8" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="3"/><circle cx="159" cy="70" r="8" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="3"/><path d="M151 94H167M151 102H167M151 110H167" stroke="#1d0f2e" stroke-width="4"/></svg>
+    <canvas id="minitv" width="48" height="36"></canvas>
+    <span class="hint low">Watch the TV</span>
+  </a>
+
+  <a class="item" href="#/policy" style="left:868px;top:110px;width:144px;height:116px">
+    <svg viewBox="0 0 144 116" aria-hidden="true"><rect x="4" y="4" width="136" height="108" fill="#fffdf0" stroke="#1d0f2e" stroke-width="5"/><rect x="7" y="7" width="130" height="28" fill="#d8182e"/><text x="72" y="29" text-anchor="middle" font-size="23" fill="#fff">STORE POLICY</text><g font-size="17" fill="#1d0f2e"><text x="14" y="54">1. Be civil</text><text x="14" y="71">2. Keep it clean</text><text x="14" y="88">3. No refunds</text><text x="14" y="105" font-size="14.5" fill="#c4001a">4. Don't turn around</text></g></svg>
+    <span class="hint low">Store policy</span>
+  </a>
+
+  <div class="clarkbox" aria-hidden="true"></div>
+  <button class="item clark" id="clark" style="left:862px;top:232px;width:166px;height:174px">
+    <span class="riser"><svg viewBox="0 0 250 262" aria-hidden="true">
+    <g class="bob">
+      <path class="ink" fill="#5a9a1f" d="M34 300C28 214 62 184 125 184S222 214 216 300Z"/>
+      <path class="ink" fill="#3a2a55" d="M52 118C44 176 78 204 125 204S206 176 198 118C196 78 54 78 52 118Z"/>
+      <g class="lids">
+        <ellipse cx="96" cy="138" rx="23" ry="26" fill="#fff"/><ellipse cx="154" cy="138" rx="23" ry="26" fill="#fff"/>
+        <g class="pupils" id="pupils"><circle cx="96" cy="141" r="12" fill="#1d0f2e"/><circle cx="154" cy="141" r="12" fill="#1d0f2e"/><circle cx="92" cy="136" r="4" fill="#fff"/><circle cx="150" cy="136" r="4" fill="#fff"/></g>
+      </g>
+      <path class="ink" fill="#6abf2a" d="M46 92C46 40 80 16 125 16S204 40 204 92Z"/>
+      <path d="M125 20V88" stroke="#4f961c" stroke-width="4"/><circle class="ink" cx="125" cy="15" r="8" fill="#4f961c"/>
+      <text x="125" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#f4ffe6" font-family="DejaVu Sans,Verdana,sans-serif">GNG</text>
+      <path class="ink" fill="#3f7314" d="M34 90C60 84 190 84 216 90C228 96 212 108 125 112S22 96 34 90Z"/>
+      <g transform="translate(164 228) rotate(5) scale(.54) translate(-125 -235)">
+        <rect class="ink" x="76" y="212" width="98" height="46" rx="6" fill="#f4ffe6" stroke-width="5"/>
+        <path d="M79 226V218Q79 215 82 215H168Q171 215 171 218V226Z" fill="#d8182e"/>
+        <text x="125" y="224" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" font-family="DejaVu Sans,Verdana,sans-serif">HELLO MY NAME IS</text>
+        <text x="125" y="249" text-anchor="middle" font-size="22" font-weight="900" fill="#1d0f2e" font-family="DejaVu Sans,Verdana,sans-serif">CLARK</text>
+      </g>
+    </g>
+  </svg></span>
+    <span class="hint">Talk to Clark</span>
+  </button>
+
+  <svg class="counter" viewBox="0 0 450 206" aria-hidden="true"><path d="M14 22H436V200H14Z" fill="#3b3050" stroke="#1d0f2e" stroke-width="6"/><path d="M17 76H433M17 130H433" stroke="#1d0f2e" stroke-width="3" opacity=".5"/><rect x="3" y="3" width="444" height="28" rx="4" fill="#77698c" stroke="#1d0f2e" stroke-width="6"/><path d="M12 11H438" stroke="#a89bbb" stroke-width="4"/><rect x="17" y="164" width="416" height="33" fill="#6abf2a"/></svg>
+
+  <a class="item" href="#/receipt" style="left:642px;top:300px;width:136px;height:110px">
+    <svg viewBox="0 0 136 110" aria-hidden="true"><path d="M44 30V4L51 9L58 4L65 9L72 4V30Z" fill="#fffdf0" stroke="#1d0f2e" stroke-width="3"/><path d="M24 26H112L132 107H4Z" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="5" stroke-linejoin="round"/><rect x="33" y="34" width="70" height="26" fill="#0b1a0b" stroke="#1d0f2e" stroke-width="3"/><text x="68" y="54" text-anchor="middle" font-size="23" fill="#8bff5a" id="till">?.??</text><g fill="#77727f"><rect x="29" y="69" width="16" height="9" rx="2"/><rect x="50" y="69" width="16" height="9" rx="2"/><rect x="71" y="69" width="16" height="9" rx="2"/><rect x="92" y="69" width="16" height="9" rx="2"/><rect x="25" y="85" width="18" height="9" rx="2"/><rect x="48" y="85" width="18" height="9" rx="2"/><rect x="71" y="85" width="18" height="9" rx="2"/><rect x="94" y="85" width="18" height="9" rx="2"/></g></svg>
+    <span class="hint">All my links</span>
+  </a>
+
+  <button class="item" id="bell" style="left:794px;top:350px;width:62px;height:60px">
+    <svg viewBox="0 0 62 60" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="4"><rect x="26" y="4" width="10" height="14" rx="3" fill="#e9dfc8"/><path d="M8 48Q8 16 31 16T54 48Z" fill="#d8ccb0"/><rect x="3" y="47" width="56" height="9" rx="4" fill="#4a4357"/></g><path d="M16 38Q18 26 26 23" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+    <span class="hint">Ring for service</span>
+  </button>
+  <div class="backin" id="backin" aria-hidden="true">BACK IN<br>5 MIN</div>
+
+  <a class="item" href="#/about" style="left:740px;top:446px;width:150px;height:92px">
+    <svg viewBox="0 0 150 92" aria-hidden="true"><g transform="rotate(-5 75 46)"><rect x="8" y="10" width="134" height="72" rx="9" fill="#f4ffe6" stroke="#1d0f2e" stroke-width="5"/><path d="M11 33V19Q11 13 17 13H133Q139 13 139 19V33Z" fill="#d8182e"/><text x="75" y="29" text-anchor="middle" font-size="17" fill="#fff">HELLO MY NAME IS</text><text x="75" y="66" text-anchor="middle" font-size="25" fill="#1d0f2e">SCHIZOJUICE</text></g></svg>
+    <span class="hint">Who runs this place?</span>
+  </a>
+
+  <a class="item" href="#/phone" style="left:1080px;top:214px;width:78px;height:172px">
+    <svg viewBox="0 0 78 172" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="5"><path d="M20 122Q6 166 34 162T50 128" fill="none" stroke-width="4"/><rect x="5" y="5" width="68" height="126" rx="7" fill="#5865c9"/><rect x="15" y="15" width="48" height="20" fill="#f4ffe6" stroke-width="3"/><rect x="13" y="44" width="16" height="76" rx="8" fill="#1d0f2e"/></g><text x="39" y="31" text-anchor="middle" font-size="18" fill="#1d0f2e">PHONE</text><g fill="#e9e7df"><rect x="37" y="50" width="8" height="8"/><rect x="48" y="50" width="8" height="8"/><rect x="59" y="50" width="8" height="8"/><rect x="37" y="62" width="8" height="8"/><rect x="48" y="62" width="8" height="8"/><rect x="59" y="62" width="8" height="8"/><rect x="37" y="74" width="8" height="8"/><rect x="48" y="74" width="8" height="8"/><rect x="59" y="74" width="8" height="8"/></g><rect x="40" y="98" width="26" height="16" rx="3" fill="#1d0f2e"/></svg>
+    <span class="hint">Pick up (Discord)</span>
+  </a>
+
+  <a class="item backdoor" href="#/backroom" style="left:1168px;top:158px;width:104px;height:346px">
+    <svg viewBox="0 0 104 346" aria-hidden="true"><rect x="4" y="4" width="96" height="340" fill="#3b3445" stroke="#1d0f2e" stroke-width="6"/><rect x="14" y="14" width="76" height="326" fill="#6b5f7d" stroke="#1d0f2e" stroke-width="4"/><rect class="ajar" x="14" y="14" width="26" height="326" fill="#050208"/><g class="ajar" fill="#fff"><circle cx="22" cy="120" r="3.5"/><circle cx="33" cy="120" r="3.5"/></g><rect x="22" y="60" width="62" height="40" fill="#f2d43a" stroke="#1d0f2e" stroke-width="3"/><text x="53" y="77" text-anchor="middle" font-size="15" fill="#1d0f2e">EMPLOYEES</text><text x="53" y="93" text-anchor="middle" font-size="15" fill="#1d0f2e">ONLY</text><circle cx="79" cy="188" r="6" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="3"/></svg>
+    <span class="hint left">Employees only</span>
+  </a>
+
+  <a class="item" id="lostbox" href="#/lost" style="left:1086px;top:512px;width:158px;height:118px">
+    <svg viewBox="0 0 158 118" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="5" stroke-linejoin="round"><path d="M18 44L40 24H118L140 44Z" fill="#3a1c10"/><path d="M44 40V14Q44 6 52 8L66 12V40Z" fill="#5865c9"/><path d="M104 40L112 4Q126 0 124 12L118 40Z" fill="#c9c6bc"/><rect x="74" y="18" width="24" height="24" rx="4" fill="#fffdf0" transform="rotate(-12 86 30)"/><path d="M10 42H148L140 112H18Z" fill="#c98f52"/><path d="M10 42L0 62L16 66M148 42L158 62L142 66" fill="#a8693a"/></g><text x="86" y="37" text-anchor="middle" font-size="22" fill="#1d0f2e" transform="rotate(-12 86 30)">M</text><rect x="32" y="60" width="94" height="38" fill="#fffdf0" stroke="#1d0f2e" stroke-width="3"/><text x="79" y="77" text-anchor="middle" font-size="19" fill="#1d0f2e">LOST AND</text><text x="79" y="93" text-anchor="middle" font-size="19" fill="#c4001a">FOUND YOU</text></svg>
+    <span class="hint">Lost and found</span>
+  </a>
+
+  <button class="item" id="wetfloor" style="left:148px;top:548px;width:112px;height:122px">
+    <svg viewBox="0 0 112 122" aria-hidden="true"><path d="M40 6H72L104 116H8Z" fill="#f2d43a" stroke="#1d0f2e" stroke-width="5" stroke-linejoin="round"/><text x="56" y="44" text-anchor="middle" font-size="13" fill="#1d0f2e">CAUTION</text><path d="M56 54L72 82H40Z" fill="#c4001a"/><text x="56" y="80" text-anchor="middle" font-size="22" fill="#fff">!</text><text x="56" y="105" text-anchor="middle" font-size="18" fill="#1d0f2e">WET FLOOR</text></svg>
+    <span class="hint">Wet floor</span>
+  </button>
+
+  <div class="roomdark" aria-hidden="true"></div>
+</div>
+</div></main>
+
+<!-- ============ TURNED AROUND: THE REST STOP ============ -->
+<main class="view" id="view-aisles" hidden><div class="sizer">
+<div class="scene room" id="aisles">
+  <svg class="backdrop" viewBox="0 0 1280 720" aria-hidden="true">
+    <rect width="1280" height="490" fill="url(#wall)"/>
+    <rect y="74" width="1280" height="20" fill="#6abf2a"/><rect y="94" width="1280" height="5" fill="#3f7314"/>
+    <rect width="1280" height="46" fill="#8fae88"/><rect y="42" width="1280" height="5" fill="#1d0f2e"/>
+    <g fill="#fffff0" stroke="#1d0f2e" stroke-width="4"><rect class="badtube" x="170" y="14" width="230" height="16" rx="5"/><rect x="530" y="14" width="230" height="16" rx="5"/><rect x="890" y="14" width="230" height="16" rx="5"/></g>
+    <rect y="480" width="1280" height="240" fill="#cfd8c4"/><g fill="#8c7fa3"><path d="M-35 484L14 484L-61 506L-115 506ZM62 484L110 484L47 506L-7 506ZM158 484L206 484L154 506L100 506ZM254 484L303 484L262 506L208 506ZM351 484L399 484L370 506L316 506ZM447 484L495 484L478 506L424 506ZM544 484L592 484L586 506L532 506ZM640 484L688 484L694 506L640 506ZM736 484L785 484L802 506L748 506ZM833 484L881 484L910 506L856 506ZM929 484L977 484L1018 506L964 506ZM1026 484L1074 484L1126 506L1072 506ZM1122 484L1170 484L1233 506L1180 506ZM1218 484L1266 484L1341 506L1287 506ZM47 506L100 506L22 536L-40 536ZM154 506L208 506L146 536L84 536ZM262 506L316 506L269 536L207 536ZM370 506L424 506L393 536L331 536ZM478 506L532 506L516 536L455 536ZM586 506L640 506L640 536L578 536ZM694 506L748 506L764 536L702 536ZM802 506L856 506L887 536L825 536ZM910 506L964 506L1011 536L949 536ZM1018 506L1072 506L1134 536L1073 536ZM1126 506L1180 506L1258 536L1196 536ZM1233 506L1287 506L1382 536L1320 536ZM22 536L84 536L-15 578L-88 578ZM146 536L207 536L130 578L58 578ZM269 536L331 536L276 578L203 578ZM393 536L455 536L422 578L349 578ZM516 536L578 536L567 578L494 578ZM640 536L702 536L713 578L640 578ZM764 536L825 536L858 578L786 578ZM887 536L949 536L1004 578L931 578ZM1011 536L1073 536L1150 578L1077 578ZM1134 536L1196 536L1295 578L1222 578ZM1258 536L1320 536L1441 578L1368 578ZM-15 578L58 578L-64 636L-152 636ZM130 578L203 578L112 636L24 636ZM276 578L349 578L288 636L200 636ZM422 578L494 578L464 636L376 636ZM567 578L640 578L640 636L552 636ZM713 578L786 578L816 636L728 636ZM858 578L931 578L992 636L904 636ZM1004 578L1077 578L1168 636L1080 636ZM1150 578L1222 578L1344 636L1256 636ZM-64 636L24 636L-130 720L-240 720ZM112 636L200 636L90 720L-20 720ZM288 636L376 636L310 720L200 720ZM464 636L552 636L530 720L420 720ZM640 636L728 636L750 720L640 720ZM816 636L904 636L970 720L860 720ZM992 636L1080 636L1190 720L1080 720ZM1168 636L1256 636L1410 720L1300 720Z"/></g>
+    <rect y="480" width="1280" height="70" fill="url(#shade)"/><rect y="470" width="1280" height="14" fill="#5a9a1f" stroke="#1d0f2e" stroke-width="4"/>
+    <text x="500" y="146" text-anchor="middle" font-size="44" letter-spacing="3" fill="#3f7314">REST STOP</text>
+    <g fill="#1d0f2e" opacity=".3"><ellipse cx="186" cy="532" rx="170" ry="13"/><ellipse cx="800" cy="600" rx="140" ry="14"/><ellipse cx="1124" cy="600" rx="140" ry="14"/></g>
+    <g stroke="#1d0f2e" stroke-width="3"><path d="M730 47V126M870 47V126M1054 47V126M1194 47V126"/></g>
+  </svg>
+  <svg id="aislefig" viewBox="0 0 60 150" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="#030205"/><path d="M0 150V66Q0 38 30 38T60 66V150Z" fill="#030205"/><circle cx="23" cy="21" r="3.4" fill="#fff"/><circle cx="37" cy="21" r="3.4" fill="#fff"/></svg>
+
+  <a class="item laundry" href="#/laundry" style="left:24px;top:236px;width:324px;height:294px">
+    <span class="board">Laundry<small>Wash 25¢ · Dry 25¢ · Forget free</small></span><span class="washer w1"><i class="drum"></i></span><span class="washer w2"><i class="drum"></i></span><span class="washer w3"><i class="drum"></i></span>
+    <span class="hint">Do some laundry</span>
+  </a>
+  <a class="item" href="#/restroom" style="left:372px;top:170px;width:124px;height:330px">
+    <svg viewBox="0 0 124 330" aria-hidden="true"><rect x="4" y="4" width="116" height="324" fill="#3b3445" stroke="#1d0f2e" stroke-width="6"/><rect x="14" y="14" width="96" height="312" fill="#7d93a8" stroke="#1d0f2e" stroke-width="4"/><rect x="30" y="52" width="64" height="62" rx="6" fill="#1d0f2e"/><g fill="#f4ffe6"><circle cx="62" cy="68" r="8"/><path d="M46 106Q46 80 62 80T78 106Z"/></g><circle cx="59" cy="67" r="1.6" fill="#1d0f2e"/><circle cx="65" cy="67" r="1.6" fill="#1d0f2e"/><text x="62" y="140" text-anchor="middle" font-size="22" fill="#1d0f2e">RESTROOM</text><text x="62" y="157" text-anchor="middle" font-size="15" fill="#1d0f2e">for anyone</text><rect x="92" y="172" width="9" height="34" rx="4" fill="#e9e7df" stroke="#1d0f2e" stroke-width="3"/><rect x="24" y="284" width="76" height="30" fill="#a9b9c9" stroke="#1d0f2e" stroke-width="3"/></svg>
+    <span class="hint">Restroom</span>
+  </a>
+  <a class="item" href="#/shower" style="left:516px;top:170px;width:124px;height:330px">
+    <svg viewBox="0 0 124 330" aria-hidden="true"><rect x="4" y="4" width="116" height="324" fill="#3b3445" stroke="#1d0f2e" stroke-width="6"/><rect x="14" y="14" width="96" height="312" fill="#7d93a8" stroke="#1d0f2e" stroke-width="4"/><rect x="30" y="52" width="64" height="62" rx="6" fill="#1d0f2e"/><g stroke="#3fe8ff" stroke-width="4" stroke-linecap="round"><path d="M44 72H80" stroke="#f4ffe6" stroke-width="8"/><path d="M48 84L45 92M62 84V92M76 84L79 92M46 98L43 105M62 98V105M78 98L81 105"/></g><text x="62" y="140" text-anchor="middle" font-size="22" fill="#1d0f2e">SHOWERS</text><rect x="38" y="147" width="48" height="22" fill="#0b1a0b" stroke="#1d0f2e" stroke-width="2"/><text x="62" y="165" text-anchor="middle" font-size="21" fill="#ff3b3b">46</text><rect x="92" y="172" width="9" height="34" rx="4" fill="#e9e7df" stroke="#1d0f2e" stroke-width="3"/><rect x="24" y="284" width="76" height="30" fill="#a9b9c9" stroke="#1d0f2e" stroke-width="3"/></svg>
+    <span class="hint">Showers</span>
+  </a>
+  <a class="item" href="#/snacks" style="left:676px;top:122px;width:248px;height:474px"><svg id="shelf-snacks" viewBox="0 0 248 474" aria-hidden="true"></svg><span class="hint low">Aisle 1: snacks</span></a>
+  <a class="item" href="#/supplies" style="left:1000px;top:122px;width:248px;height:474px"><svg id="shelf-supplies" viewBox="0 0 248 474" aria-hidden="true"></svg><span class="hint low">Aisle 2: road supplies</span></a>
+  <div class="roomdark" aria-hidden="true"></div>
+</div>
+</div></main>
+
+<!-- ============ READING CORNER (right of the counter) ============ -->
+<main class="view" id="view-corner" hidden><div class="sizer">
+<div class="scene room" id="corner">
+  <svg class="backdrop" viewBox="0 0 1280 720" aria-hidden="true">
+    <rect width="1280" height="490" fill="url(#wall)"/>
+    <rect y="74" width="1280" height="20" fill="#6abf2a"/><rect y="94" width="1280" height="5" fill="#3f7314"/>
+    <rect width="1280" height="46" fill="#8fae88"/><rect y="42" width="1280" height="5" fill="#1d0f2e"/>
+    <g fill="#fffff0" stroke="#1d0f2e" stroke-width="4"><rect x="170" y="14" width="230" height="16" rx="5"/><rect class="badtube" x="530" y="14" width="230" height="16" rx="5"/><rect x="890" y="14" width="230" height="16" rx="5"/></g>
+    <rect y="480" width="1280" height="240" fill="#cfd8c4"/><g fill="#8c7fa3"><path d="M-35 484L14 484L-61 506L-115 506ZM62 484L110 484L47 506L-7 506ZM158 484L206 484L154 506L100 506ZM254 484L303 484L262 506L208 506ZM351 484L399 484L370 506L316 506ZM447 484L495 484L478 506L424 506ZM544 484L592 484L586 506L532 506ZM640 484L688 484L694 506L640 506ZM736 484L785 484L802 506L748 506ZM833 484L881 484L910 506L856 506ZM929 484L977 484L1018 506L964 506ZM1026 484L1074 484L1126 506L1072 506ZM1122 484L1170 484L1233 506L1180 506ZM1218 484L1266 484L1341 506L1287 506ZM47 506L100 506L22 536L-40 536ZM154 506L208 506L146 536L84 536ZM262 506L316 506L269 536L207 536ZM370 506L424 506L393 536L331 536ZM478 506L532 506L516 536L455 536ZM586 506L640 506L640 536L578 536ZM694 506L748 506L764 536L702 536ZM802 506L856 506L887 536L825 536ZM910 506L964 506L1011 536L949 536ZM1018 506L1072 506L1134 536L1073 536ZM1126 506L1180 506L1258 536L1196 536ZM1233 506L1287 506L1382 536L1320 536ZM22 536L84 536L-15 578L-88 578ZM146 536L207 536L130 578L58 578ZM269 536L331 536L276 578L203 578ZM393 536L455 536L422 578L349 578ZM516 536L578 536L567 578L494 578ZM640 536L702 536L713 578L640 578ZM764 536L825 536L858 578L786 578ZM887 536L949 536L1004 578L931 578ZM1011 536L1073 536L1150 578L1077 578ZM1134 536L1196 536L1295 578L1222 578ZM1258 536L1320 536L1441 578L1368 578ZM-15 578L58 578L-64 636L-152 636ZM130 578L203 578L112 636L24 636ZM276 578L349 578L288 636L200 636ZM422 578L494 578L464 636L376 636ZM567 578L640 578L640 636L552 636ZM713 578L786 578L816 636L728 636ZM858 578L931 578L992 636L904 636ZM1004 578L1077 578L1168 636L1080 636ZM1150 578L1222 578L1344 636L1256 636ZM-64 636L24 636L-130 720L-240 720ZM112 636L200 636L90 720L-20 720ZM288 636L376 636L310 720L200 720ZM464 636L552 636L530 720L420 720ZM640 636L728 636L750 720L640 720ZM816 636L904 636L970 720L860 720ZM992 636L1080 636L1190 720L1080 720ZM1168 636L1256 636L1410 720L1300 720Z"/></g>
+    <rect y="480" width="1280" height="70" fill="url(#shade)"/><rect y="470" width="1280" height="14" fill="#5a9a1f" stroke="#1d0f2e" stroke-width="4"/>
+    <text x="512" y="146" text-anchor="middle" font-size="44" letter-spacing="3" fill="#3f7314">READING CORNER</text>
+    <ellipse cx="1040" cy="592" rx="236" ry="42" fill="#7a3cc9" stroke="#1d0f2e" stroke-width="5"/><ellipse cx="1040" cy="592" rx="196" ry="29" fill="none" stroke="#c8ff7a" stroke-width="5"/>
+    <g fill="#1d0f2e" opacity=".3"><ellipse cx="512" cy="584" rx="250" ry="13"/><ellipse cx="156" cy="584" rx="92" ry="11"/></g>
+  </svg>
+  <a class="item" id="latest" href="#/rack" style="left:72px;top:396px;width:168px;height:190px">
+    <svg viewBox="0 0 168 190" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="5" stroke-linejoin="round"><path d="M34 76L22 186M134 76L146 186" stroke-width="9"/><ellipse cx="84" cy="70" rx="80" ry="19" fill="#a8693a"/><path d="M84 60Q62 40 26 48V20Q62 12 84 32Q106 12 142 20V48Q106 40 84 60Z" fill="#fffdf0"/><path d="M84 32V60" fill="none"/></g><path d="M36 30Q58 26 74 36M36 39Q58 35 74 45M94 36Q110 26 132 30M94 45Q110 35 132 39" stroke="#8a8199" stroke-width="3" fill="none"/></svg>
+    <span class="hint left0" id="latesthint">Read something</span>
+  </a>
+  <a class="item" href="#/rack" style="left:272px;top:170px;width:480px;height:414px"><svg id="bigrack" viewBox="0 0 480 414" aria-hidden="true"></svg><span class="hint low">Magazine rack: all posts</span></a>
+  <a class="item" href="#/games" style="left:768px;top:170px;width:118px;height:330px">
+    <svg viewBox="0 0 118 330" aria-hidden="true"><rect x="4" y="4" width="110" height="324" fill="#3b3445" stroke="#1d0f2e" stroke-width="6"/><rect x="14" y="14" width="90" height="312" fill="#2b1742" stroke="#1d0f2e" stroke-width="4"/><g class="neon"><rect x="22" y="44" width="74" height="62" rx="8" fill="#0b0712" stroke="#3fe8ff" stroke-width="3"/><text x="59" y="72" text-anchor="middle" font-size="27" fill="#ff5fb4">GAME</text><text x="59" y="96" text-anchor="middle" font-size="27" fill="#ff5fb4">ROOM</text></g><g fill="none" stroke-width="4"><path d="M26 236Q40 218 54 236T82 236" stroke="#3fe8ff"/><circle cx="38" cy="272" r="8" stroke="#ff3fa4"/><path d="M62 280L76 262L88 282Z" stroke="#c8ff7a"/></g><rect x="88" y="176" width="9" height="34" rx="4" fill="#e9e7df" stroke="#1d0f2e" stroke-width="3"/></svg>
+    <span class="hint">Game room</span>
+  </a>
+  <button class="item" id="chair" style="left:896px;top:324px;width:236px;height:262px">
+    <svg viewBox="0 0 236 262" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="6" stroke-linejoin="round"><path d="M42 236V256M194 236V256" stroke-width="13"/><path d="M34 210V48Q34 6 76 6H160Q202 6 202 48V210Z" fill="#5a9a1f"/><path d="M38 160H198V206H38Z" fill="#8be03a"/><path d="M6 238V132Q6 110 27 110T48 132V200H188V132Q188 110 209 110T230 132V238Z" fill="#6abf2a"/></g><g fill="#1d0f2e"><circle cx="82" cy="62" r="5"/><circle cx="118" cy="62" r="5"/><circle cx="154" cy="62" r="5"/><circle cx="100" cy="100" r="5"/><circle cx="136" cy="100" r="5"/></g></svg>
+    <span class="hint">Have a seat</span>
+  </button>
+  <svg class="roomfig" style="left:966px;top:352px;width:96px;height:186px" viewBox="0 0 60 116" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="#030205"/><path d="M0 116V66Q0 38 30 38T60 66V116Z" fill="#030205"/><circle cx="23" cy="21" r="3.4" fill="#fff"/><circle cx="37" cy="21" r="3.4" fill="#fff"/></svg>
+  <button class="item" id="lamp" aria-pressed="false" style="left:1144px;top:184px;width:104px;height:402px">
+    <svg viewBox="0 0 104 402" aria-hidden="true"><path class="glow" d="M22 92L-70 402H174L82 92Z" fill="#fff2a8"/><g stroke="#1d0f2e" stroke-width="5" stroke-linejoin="round"><path d="M52 90V384" stroke-width="9"/><path d="M14 388Q52 368 90 388V398H14Z" fill="#4a4357"/><path class="shade" d="M30 8H74L98 92H6Z" fill="#c9a65a"/></g></svg>
+    <span class="hint">Lamp</span>
+  </button>
+  <div class="roomdark" aria-hidden="true"></div>
+</div>
+</div></main>
+
+<!-- ============ GAME ROOM (the door in the reading corner) ============ -->
+<main class="view" id="view-games" hidden><div class="sizer">
+<div class="scene room" id="games">
+  <svg class="backdrop" viewBox="0 0 1280 720" aria-hidden="true">
+    <rect width="1280" height="490" fill="#2b1742"/><path d="M0 330H1280" stroke="#ff3fa4" stroke-width="7"/><path d="M0 346H1280" stroke="#3fe8ff" stroke-width="5"/><rect y="352" width="1280" height="130" fill="#1d0f2e"/>
+    <rect width="1280" height="46" fill="#140a22"/><rect y="42" width="1280" height="5" fill="#000"/><g fill="#8a5cff" stroke="#000" stroke-width="4"><rect x="170" y="14" width="230" height="14" rx="5"/><rect class="badlight" x="530" y="14" width="230" height="14" rx="5"/><rect x="890" y="14" width="230" height="14" rx="5"/></g>
+    <rect y="482" width="1280" height="238" fill="#140a22"/><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><g transform="translate(60 512) scale(0.60)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(157 512) scale(0.60)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(254 512) scale(0.60)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(351 512) scale(0.60)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(448 512) scale(0.60)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(545 512) scale(0.60)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(642 512) scale(0.60)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(739 512) scale(0.60)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(836 512) scale(0.60)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(933 512) scale(0.60)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(1030 512) scale(0.60)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(1127 512) scale(0.60)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(1224 512) scale(0.60)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(113 562) scale(0.76)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(210 562) scale(0.76)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(307 562) scale(0.76)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(404 562) scale(0.76)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(501 562) scale(0.76)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(598 562) scale(0.76)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(695 562) scale(0.76)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(792 562) scale(0.76)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(889 562) scale(0.76)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(986 562) scale(0.76)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(1083 562) scale(0.76)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(1180 562) scale(0.76)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(1277 562) scale(0.76)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(166 612) scale(0.92)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(263 612) scale(0.92)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(360 612) scale(0.92)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(457 612) scale(0.92)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(554 612) scale(0.92)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(651 612) scale(0.92)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(748 612) scale(0.92)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(845 612) scale(0.92)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(942 612) scale(0.92)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(1039 612) scale(0.92)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(1136 612) scale(0.92)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(1233 612) scale(0.92)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(90 612) scale(0.92)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(219 662) scale(1.08)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(316 662) scale(1.08)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(413 662) scale(1.08)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(510 662) scale(1.08)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(607 662) scale(1.08)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(704 662) scale(1.08)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(801 662) scale(1.08)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(898 662) scale(1.08)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(995 662) scale(1.08)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g><g transform="translate(1092 662) scale(1.08)"><path d="M0 0Q14 -18 28 0T56 0" stroke="#3fe8ff"/></g><g transform="translate(1189 662) scale(1.08)"><path d="M0 0L16 -14L30 4Z" stroke="#c8ff7a"/></g><g transform="translate(1286 662) scale(1.08)"><circle r="9" stroke="#ff3fa4"/></g><g transform="translate(143 662) scale(1.08)"><path d="M0 0L10 -12L20 0L30 -12" stroke="#ffb347"/></g></g><rect y="474" width="1280" height="12" fill="#000"/>
+    <g class="neon"><text x="352" y="196" text-anchor="middle" font-size="74" letter-spacing="4" fill="#ff5fb4">GAME</text><text x="352" y="248" text-anchor="middle" font-size="52" letter-spacing="4" fill="#3fe8ff">ROOM</text></g>
+    <g fill="#000" opacity=".45"><ellipse cx="318" cy="586" rx="120" ry="12"/><ellipse cx="548" cy="590" rx="96" ry="12"/><ellipse cx="778" cy="590" rx="136" ry="13"/><ellipse cx="1102" cy="590" rx="136" ry="13"/></g>
+  </svg>
+  <a class="item" href="#/corner" style="left:34px;top:170px;width:124px;height:330px">
+    <svg viewBox="0 0 124 330" aria-hidden="true"><rect x="4" y="4" width="116" height="324" fill="#0b0712" stroke="#000" stroke-width="6"/><rect x="14" y="14" width="96" height="312" fill="#cfe8c4" stroke="#000" stroke-width="4"/><path d="M14 236H110V326H14Z" fill="#8c7fa3"/><rect x="28" y="58" width="68" height="32" fill="#1d0f2e"/><text x="62" y="82" text-anchor="middle" font-size="27" fill="#c8ff7a">EXIT</text></svg>
+    <span class="hint left0">Back to the reading corner</span>
+  </a>
+  <a class="item" href="#/health" style="left:208px;top:276px;width:220px;height:310px">
+    <svg viewBox="0 0 220 310" aria-hidden="true"><g stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M18 300V24Q18 6 36 6H128V300Z" fill="#e9e7df"/><rect x="34" y="24" width="78" height="62" fill="#0b1a0b"/><path d="M128 166H196V300H170V204H128Z" fill="#c9c6bc"/><path d="M118 122H186Q204 122 204 142T186 162H118Z" fill="#5865c9"/><rect x="124" y="206" width="88" height="20" rx="8" fill="#d8182e"/></g><path class="beat" d="M40 58H56L63 40L73 74L80 58H106" fill="none" stroke="#8bff5a" stroke-width="4"/><g fill="#d8182e"><path d="M73 118C62 100 46 112 56 126L73 142L90 126C100 112 84 100 73 118Z"/></g><text x="73" y="176" text-anchor="middle" font-size="19" fill="#1d0f2e">FREE HEALTH</text><text x="73" y="194" text-anchor="middle" font-size="19" fill="#1d0f2e">CHECK</text><text x="73" y="252" text-anchor="middle" font-size="15" fill="#c4001a">do not remove arm</text></svg>
+    <span class="hint">Blood pressure: Warframe effective HP</span>
+  </a>
+  <a class="item" href="#/damage" style="left:470px;top:106px;width:156px;height:484px">
+    <svg viewBox="0 0 156 484" aria-hidden="true"><g stroke="#000" stroke-width="5" stroke-linejoin="round"><rect x="48" y="52" width="60" height="370" fill="#f2d43a"/><rect x="70" y="66" width="16" height="342" fill="#1d0f2e"/><circle cx="78" cy="32" r="26" fill="#d8182e"/><circle cx="78" cy="32" r="8" fill="#f2d43a"/><path d="M14 478L30 414H126L142 478Z" fill="#7a3cc9"/><ellipse cx="78" cy="420" rx="40" ry="13" fill="#d8182e"/><rect x="66" y="350" width="24" height="18" rx="4" fill="#ff3fa4"/><path d="M126 446L148 344" stroke-width="11" stroke="#a8693a"/><rect x="126" y="318" width="38" height="28" rx="5" fill="#c9c6bc" transform="rotate(12 145 332)"/></g><g font-size="15" fill="#1d0f2e"><text x="51" y="112">1M</text><text x="51" y="172">1K</text><text x="51" y="232">OK</text><text x="51" y="292">oh</text></g><text x="78" y="466" text-anchor="middle" font-size="23" fill="#fff">STRENGTH</text></svg>
+    <span class="hint low">Strength tester: Warframe DPS</span>
+  </a>
+  <a class="item" href="#/warframe" style="left:664px;top:150px;width:228px;height:440px">
+    <svg viewBox="0 0 228 440" aria-hidden="true"><g stroke="#000" stroke-width="6" stroke-linejoin="round"><path d="M10 66Q114 -44 218 66V96H10Z" fill="#c4001a"/><rect x="16" y="92" width="196" height="200" fill="#0b0712"/><path d="M8 288H220V434H8Z" fill="#7a3cc9"/></g><text x="114" y="70" text-anchor="middle" font-size="31" fill="#f2d43a">YOUR FATE</text><path d="M60 290Q58 206 114 206T168 290Z" fill="#3f7314" stroke="#000" stroke-width="4"/><ellipse cx="114" cy="172" rx="34" ry="38" fill="#3a2a55" stroke="#000" stroke-width="4"/><g class="seer"><circle cx="101" cy="174" r="6" fill="#fff"/><circle cx="127" cy="174" r="6" fill="#fff"/></g><path d="M74 158Q114 104 154 158Q114 142 74 158Z" fill="#f2d43a" stroke="#000" stroke-width="4"/><circle cx="114" cy="134" r="6" fill="#c4001a"/><circle class="orb" cx="114" cy="262" r="25" fill="#3fe8ff" stroke="#000" stroke-width="4"/><path d="M22 98Q48 180 22 286M206 98Q180 180 206 286" fill="none" stroke="#c4001a" stroke-width="13"/><rect x="64" y="322" width="100" height="14" rx="4" fill="#000"/><rect x="78" y="328" width="72" height="42" fill="#fffdf0" stroke="#000" stroke-width="3"/><text x="114" y="355" text-anchor="middle" font-size="20" fill="#c4001a">WHO?</text><text x="114" y="410" text-anchor="middle" font-size="23" fill="#f2d43a">1 QUESTION, 4 CARDS</text></svg>
+    <span class="hint">Fortune teller: which Warframe?</span>
+  </a>
+  <a class="item" href="#/killer" style="left:990px;top:176px;width:228px;height:414px">
+    <svg viewBox="0 0 228 414" aria-hidden="true"><g stroke="#000" stroke-width="6" stroke-linejoin="round"><path d="M20 6H208V60L196 76V230L220 262V408H8V262L32 230V76L20 60Z" fill="#1d1d28"/><rect x="24" y="12" width="180" height="46" fill="#c4001a"/><rect x="40" y="80" width="148" height="130" fill="#0b0f16"/><path d="M32 230H196L218 264H10Z" fill="#4a4357"/></g><text x="114" y="45" text-anchor="middle" font-size="31" fill="#fff">WHICH KILLER?</text><path d="M44 206Q70 160 96 184T150 176T184 190V206Z" fill="#7d93a8" opacity=".6"/><path d="M92 206V152Q92 128 114 128T136 152V206Z" fill="#000"/><circle cx="114" cy="118" r="16" fill="#000"/><circle cx="108" cy="117" r="2.6" fill="#ff3b3b"/><circle cx="120" cy="117" r="2.6" fill="#ff3b3b"/><text class="insert" x="114" y="103" text-anchor="middle" font-size="19" fill="#ff3b3b">PRESS START</text><path d="M66 246V234" stroke="#000" stroke-width="6"/><circle cx="66" cy="232" r="9" fill="#d8182e" stroke="#000" stroke-width="3"/><g stroke="#000" stroke-width="3"><circle cx="122" cy="248" r="8" fill="#f2d43a"/><circle cx="144" cy="248" r="8" fill="#3fe8ff"/><circle cx="166" cy="248" r="8" fill="#ff3fa4"/></g><path d="M20 276L70 396M56 276L106 396M92 276L142 396" stroke="#c4001a" stroke-width="7"/><rect x="142" y="306" width="50" height="60" fill="#0b0712" stroke="#000" stroke-width="4"/><rect x="154" y="318" width="6" height="18" fill="#ff3b3b"/><rect x="173" y="318" width="6" height="18" fill="#ff3b3b"/></svg>
+    <span class="hint">Arcade: which killer are you?</span>
+  </a>
+  <svg class="roomfig" style="left:908px;top:396px;width:68px;height:170px" viewBox="0 0 60 150" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="#030205"/><path d="M0 150V66Q0 38 30 38T60 66V150Z" fill="#030205"/><circle cx="23" cy="21" r="3.4" fill="#fff"/><circle cx="37" cy="21" r="3.4" fill="#fff"/></svg>
+  <div class="roomdark" aria-hidden="true"></div>
+</div>
+</div></main>
+
+<!-- ============ THE DINER (left of the counter) ============ -->
+<main class="view" id="view-diner" hidden><div class="sizer">
+<div class="scene room" id="diner">
+  <svg class="backdrop" viewBox="0 0 1280 720" aria-hidden="true">
+    <rect width="1280" height="490" fill="url(#wall)"/>
+    <rect y="74" width="1280" height="20" fill="#6abf2a"/><rect y="94" width="1280" height="5" fill="#3f7314"/>
+    <rect width="1280" height="46" fill="#8fae88"/><rect y="42" width="1280" height="5" fill="#1d0f2e"/>
+    <g fill="#fffff0" stroke="#1d0f2e" stroke-width="4"><rect x="170" y="14" width="230" height="16" rx="5"/><rect class="badtube" x="530" y="14" width="230" height="16" rx="5"/><rect x="890" y="14" width="230" height="16" rx="5"/></g>
+    <rect y="480" width="1280" height="240" fill="#cfd8c4"/><g fill="#8c7fa3"><path d="M-35 484L14 484L-61 506L-115 506ZM62 484L110 484L47 506L-7 506ZM158 484L206 484L154 506L100 506ZM254 484L303 484L262 506L208 506ZM351 484L399 484L370 506L316 506ZM447 484L495 484L478 506L424 506ZM544 484L592 484L586 506L532 506ZM640 484L688 484L694 506L640 506ZM736 484L785 484L802 506L748 506ZM833 484L881 484L910 506L856 506ZM929 484L977 484L1018 506L964 506ZM1026 484L1074 484L1126 506L1072 506ZM1122 484L1170 484L1233 506L1180 506ZM1218 484L1266 484L1341 506L1287 506ZM47 506L100 506L22 536L-40 536ZM154 506L208 506L146 536L84 536ZM262 506L316 506L269 536L207 536ZM370 506L424 506L393 536L331 536ZM478 506L532 506L516 536L455 536ZM586 506L640 506L640 536L578 536ZM694 506L748 506L764 536L702 536ZM802 506L856 506L887 536L825 536ZM910 506L964 506L1011 536L949 536ZM1018 506L1072 506L1134 536L1073 536ZM1126 506L1180 506L1258 536L1196 536ZM1233 506L1287 506L1382 536L1320 536ZM22 536L84 536L-15 578L-88 578ZM146 536L207 536L130 578L58 578ZM269 536L331 536L276 578L203 578ZM393 536L455 536L422 578L349 578ZM516 536L578 536L567 578L494 578ZM640 536L702 536L713 578L640 578ZM764 536L825 536L858 578L786 578ZM887 536L949 536L1004 578L931 578ZM1011 536L1073 536L1150 578L1077 578ZM1134 536L1196 536L1295 578L1222 578ZM1258 536L1320 536L1441 578L1368 578ZM-15 578L58 578L-64 636L-152 636ZM130 578L203 578L112 636L24 636ZM276 578L349 578L288 636L200 636ZM422 578L494 578L464 636L376 636ZM567 578L640 578L640 636L552 636ZM713 578L786 578L816 636L728 636ZM858 578L931 578L992 636L904 636ZM1004 578L1077 578L1168 636L1080 636ZM1150 578L1222 578L1344 636L1256 636ZM-64 636L24 636L-130 720L-240 720ZM112 636L200 636L90 720L-20 720ZM288 636L376 636L310 720L200 720ZM464 636L552 636L530 720L420 720ZM640 636L728 636L750 720L640 720ZM816 636L904 636L970 720L860 720ZM992 636L1080 636L1190 720L1080 720ZM1168 636L1256 636L1410 720L1300 720Z"/></g>
+    <rect y="480" width="1280" height="70" fill="url(#shade)"/><rect y="470" width="1280" height="14" fill="#5a9a1f" stroke="#1d0f2e" stroke-width="4"/>
+    <rect y="342" width="1280" height="128" fill="#fffdf0"/><path d="M0 342h32v32h-32zM64 342h32v32h-32zM128 342h32v32h-32zM192 342h32v32h-32zM256 342h32v32h-32zM320 342h32v32h-32zM384 342h32v32h-32zM448 342h32v32h-32zM512 342h32v32h-32zM576 342h32v32h-32zM640 342h32v32h-32zM704 342h32v32h-32zM768 342h32v32h-32zM832 342h32v32h-32zM896 342h32v32h-32zM960 342h32v32h-32zM1024 342h32v32h-32zM1088 342h32v32h-32zM1152 342h32v32h-32zM1216 342h32v32h-32zM32 374h32v32h-32zM96 374h32v32h-32zM160 374h32v32h-32zM224 374h32v32h-32zM288 374h32v32h-32zM352 374h32v32h-32zM416 374h32v32h-32zM480 374h32v32h-32zM544 374h32v32h-32zM608 374h32v32h-32zM672 374h32v32h-32zM736 374h32v32h-32zM800 374h32v32h-32zM864 374h32v32h-32zM928 374h32v32h-32zM992 374h32v32h-32zM1056 374h32v32h-32zM1120 374h32v32h-32zM1184 374h32v32h-32zM1248 374h32v32h-32zM0 406h32v32h-32zM64 406h32v32h-32zM128 406h32v32h-32zM192 406h32v32h-32zM256 406h32v32h-32zM320 406h32v32h-32zM384 406h32v32h-32zM448 406h32v32h-32zM512 406h32v32h-32zM576 406h32v32h-32zM640 406h32v32h-32zM704 406h32v32h-32zM768 406h32v32h-32zM832 406h32v32h-32zM896 406h32v32h-32zM960 406h32v32h-32zM1024 406h32v32h-32zM1088 406h32v32h-32zM1152 406h32v32h-32zM1216 406h32v32h-32zM32 438h32v32h-32zM96 438h32v32h-32zM160 438h32v32h-32zM224 438h32v32h-32zM288 438h32v32h-32zM352 438h32v32h-32zM416 438h32v32h-32zM480 438h32v32h-32zM544 438h32v32h-32zM608 438h32v32h-32zM672 438h32v32h-32zM736 438h32v32h-32zM800 438h32v32h-32zM864 438h32v32h-32zM928 438h32v32h-32zM992 438h32v32h-32zM1056 438h32v32h-32zM1120 438h32v32h-32zM1184 438h32v32h-32zM1248 438h32v32h-32z" fill="#ff9ec7"/><rect y="334" width="1280" height="11" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="4"/><rect y="466" width="1280" height="18" fill="#d8182e" stroke="#1d0f2e" stroke-width="4"/>
+    <g fill="#1d0f2e" opacity=".3"><ellipse cx="160" cy="586" rx="116" ry="12"/><ellipse cx="426" cy="574" rx="136" ry="11"/><ellipse cx="710" cy="574" rx="136" ry="11"/><ellipse cx="1056" cy="602" rx="206" ry="12"/></g>
+    <g class="neon"><rect x="600" y="128" width="222" height="92" rx="16" fill="#1d0f2e" stroke="#3fe8ff" stroke-width="5"/><text x="711" y="203" text-anchor="middle" font-size="88" fill="#ff5fb4">DI<tspan class="nr">N</tspan>E<tspan class="nr">R</tspan></text></g>
+  </svg>
+  <a class="item" id="juke" href="#/jukebox" style="left:62px;top:216px;width:196px;height:370px">
+    <svg viewBox="0 0 196 370" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="6" stroke-linejoin="round"><path d="M8 362V98Q8 6 98 6T188 98V362Z" fill="#7a3cc9"/><path class="tubes" d="M24 346V100Q24 22 98 22T172 100V346" fill="none" stroke="#1d0f2e" stroke-width="19"/><path class="tubes lit" d="M24 346V100Q24 22 98 22T172 100V346" fill="none" stroke="#ffb347" stroke-width="11"/><path d="M44 158V102Q44 44 98 44T152 102V158Z" fill="#1d0f2e"/></g><g class="disc"><circle cx="98" cy="110" r="41" fill="#0b0712" stroke="#4a4357" stroke-width="3"/><path d="M68 110A30 30 0 0 1 98 80M128 110A30 30 0 0 1 98 140" fill="none" stroke="#77698c" stroke-width="3"/><circle cx="98" cy="110" r="14" fill="#c8ff7a"/><circle cx="103" cy="107" r="3" fill="#1d0f2e"/></g><path d="M146 66L134 98L118 112" fill="none" stroke="#c9c6bc" stroke-width="5"/><rect x="44" y="172" width="108" height="58" fill="#fffdf0" stroke="#1d0f2e" stroke-width="5"/><path d="M52 186H92M52 200H92M52 214H92M104 186H144M104 200H144M104 214H144" stroke="#d8182e" stroke-width="4"/><g fill="#f2d43a" stroke="#1d0f2e" stroke-width="3"><circle cx="56" cy="248" r="7"/><circle cx="77" cy="248" r="7"/><circle cx="98" cy="248" r="7"/><circle cx="119" cy="248" r="7"/><circle cx="140" cy="248" r="7"/></g><path d="M48 268H148V340H48Z" fill="#4b2a6e" stroke="#1d0f2e" stroke-width="5"/><path d="M62 268V340M80 268V340M98 268V340M116 268V340M134 268V340" stroke="#c9c6bc" stroke-width="4"/></svg>
+    <span class="hint">Play the jukebox</span>
+  </a>
+  <a class="item" href="#/menu" style="left:300px;top:126px;width:254px;height:186px">
+    <svg viewBox="0 0 254 186" aria-hidden="true"><rect x="4" y="4" width="246" height="178" fill="#1d2b1d" stroke="#a8693a" stroke-width="9"/><g fill="#f4ffe6" font-size="21"><text x="127" y="42" text-anchor="middle" font-size="34" fill="#f2d43a">TODAY</text><text x="20" y="70">Coffee</text><text x="20" y="94">Pancakes (7)</text><text x="20" y="118">Pie of the Day</text><text x="20" y="142">The Usual</text><g text-anchor="end"><text x="234" y="70">1.00</text><text x="234" y="94">7.77</text><text x="234" y="118">3.14</text><text x="234" y="142">0.00</text></g></g><text x="127" y="168" text-anchor="middle" font-size="18" fill="#ff9ec7">please order something</text></svg>
+    <span class="hint low">See the menu</span>
+  </a>
+  <button class="item" id="booth1" style="left:295px;top:356px;width:262px;height:220px"><svg viewBox="0 0 262 220" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="5" stroke-linejoin="round"><path d="M6 214V24Q6 6 24 6H42Q58 6 58 24V128H92V214Z" fill="#d8182e"/><path d="M256 214V24Q256 6 238 6H220Q204 6 204 24V128H170V214Z" fill="#d8182e"/><path d="M17 26V124M29 22V124M41 22V124M221 22V124M233 22V124M245 26V124" stroke="#8c0f22" stroke-width="4"/><path d="M122 112H140V204H122Z" fill="#c9c6bc"/><path d="M104 214Q131 192 158 214Z" fill="#c9c6bc"/><rect x="66" y="96" width="130" height="17" rx="4" fill="#f4ffe6"/></g><g stroke="#1d0f2e" stroke-width="3"><rect x="92" y="70" width="13" height="26" rx="3" fill="#d8182e"/><rect x="109" y="70" width="13" height="26" rx="3" fill="#f2d43a"/><path d="M146 78H172V96H146Z" fill="#fff"/></g></svg><span class="hint">Take a booth</span></button>
+  <button class="item" id="booth2" style="left:579px;top:356px;width:262px;height:220px"><svg viewBox="0 0 262 220" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="5" stroke-linejoin="round"><path d="M6 214V24Q6 6 24 6H42Q58 6 58 24V128H92V214Z" fill="#d8182e"/><path d="M256 214V24Q256 6 238 6H220Q204 6 204 24V128H170V214Z" fill="#d8182e"/><path d="M17 26V124M29 22V124M41 22V124M221 22V124M233 22V124M245 26V124" stroke="#8c0f22" stroke-width="4"/><path d="M122 112H140V204H122Z" fill="#c9c6bc"/><path d="M104 214Q131 192 158 214Z" fill="#c9c6bc"/><rect x="66" y="96" width="130" height="17" rx="4" fill="#f4ffe6"/></g><path d="M98 96L106 66H156L164 96Z" fill="#fffdf0" stroke="#1d0f2e" stroke-width="3"/><text x="131" y="87" text-anchor="middle" font-size="16" fill="#c4001a">RESERVED</text></svg><span class="hint">This one's reserved</span></button>
+  <svg class="roomfig" style="left:636px;top:322px;width:74px;height:130px" viewBox="0 0 60 106" aria-hidden="true"><circle cx="30" cy="22" r="19" fill="#030205"/><path d="M0 106V66Q0 38 30 38T60 66V106Z" fill="#030205"/><circle cx="23" cy="21" r="3.4" fill="#fff"/><circle cx="37" cy="21" r="3.4" fill="#fff"/></svg>
+  <button class="item" id="hatch" style="left:884px;top:150px;width:344px;height:164px">
+    <svg viewBox="0 0 344 164" aria-hidden="true"><rect x="5" y="5" width="334" height="128" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="6"/><rect x="22" y="22" width="300" height="100" fill="#0b0712" stroke="#1d0f2e" stroke-width="5"/><g class="cook"><circle cx="232" cy="74" r="5" fill="#fff"/><circle cx="250" cy="74" r="5" fill="#fff"/><path d="M212 56V38Q212 28 224 30Q241 16 258 30Q270 28 270 38V56Z" fill="#fffdf0"/></g><path d="M24 34H320" stroke="#77727f" stroke-width="4"/><g fill="#fffdf0" stroke="#1d0f2e" stroke-width="2"><path d="M50 30H76V68H50ZM86 30H112V60H86ZM122 30H148V74H122Z"/></g><path d="M55 40H71M55 48H67M91 40H107M127 40H143M127 48H139M127 56H143" stroke="#8a8199" stroke-width="3"/><rect x="3" y="126" width="338" height="19" fill="#77698c" stroke="#1d0f2e" stroke-width="5"/><g transform="translate(-118)" stroke="#1d0f2e" stroke-width="4"><path d="M160 124Q160 100 180 100T200 124Z" fill="#d8ccb0"/><path d="M180 100V93" stroke-width="7"/></g></svg>
+    <span class="hint">Ring the order bell</span>
+  </button>
+  <button class="item clark up" id="clark2" style="left:952px;top:240px;width:154px;height:162px"><span class="riser"></span><span class="hint">Talk to Clark</span></button>
+  <svg style="position:absolute;left:846px;top:396px;width:412px;height:206px;pointer-events:none" viewBox="0 0 412 206" aria-hidden="true"><path d="M14 22H398V200H14Z" fill="#d8182e" stroke="#1d0f2e" stroke-width="6"/><path d="M17 58H395M17 68H395" stroke="#c9c6bc" stroke-width="4"/><rect x="3" y="3" width="406" height="28" rx="4" fill="#f4ffe6" stroke="#1d0f2e" stroke-width="6"/><g transform="translate(52 0)" stroke="#1d0f2e" stroke-width="5"><path d="M34 122V190" stroke-width="10"/><path d="M10 194Q34 178 58 194Z" fill="#c9c6bc"/><rect x="2" y="102" width="64" height="21" rx="9" fill="#d8182e"/></g><g transform="translate(172 0)" stroke="#1d0f2e" stroke-width="5"><path d="M34 122V190" stroke-width="10"/><path d="M10 194Q34 178 58 194Z" fill="#c9c6bc"/><rect x="2" y="102" width="64" height="21" rx="9" fill="#d8182e"/></g><g transform="translate(292 0)" stroke="#1d0f2e" stroke-width="5"><path d="M34 122V190" stroke-width="10"/><path d="M10 194Q34 178 58 194Z" fill="#c9c6bc"/><rect x="2" y="102" width="64" height="21" rx="9" fill="#d8182e"/></g></svg>
+  <button class="item" id="coffee" style="left:884px;top:320px;width:76px;height:80px">
+    <svg viewBox="0 0 76 80" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="4" stroke-linejoin="round"><path d="M54 32Q74 32 70 56H56" fill="none" stroke-width="7"/><path d="M16 14H46L60 76H4Z" fill="#cfe3ec"/><path d="M10 44H54L60 76H4Z" fill="#3a1c10"/><rect x="13" y="5" width="36" height="11" rx="3" fill="#ff7a2b"/></g></svg>
+    <span class="hint">Refill?</span>
+  </button>
+  <a class="item" id="pie" href="#/menu" style="left:1096px;top:338px;width:92px;height:62px"><svg viewBox="0 0 92 62" aria-hidden="true"><path d="M6 60Q8 6 46 6T86 60Z" fill="#eafcff" opacity=".75" stroke="#1d0f2e" stroke-width="4"/><path d="M20 50L26 32H66L72 50Z" fill="#c4001a" stroke="#1d0f2e" stroke-width="3"/><path d="M22 34Q46 18 70 34Z" fill="#e8b765" stroke="#1d0f2e" stroke-width="3"/><path d="M2 56H90" stroke="#1d0f2e" stroke-width="8"/></svg><span class="hint">Pie of the day</span></a>
+  <div class="roomdark" aria-hidden="true"></div>
+</div>
+</div></main>
+
+<!-- ============ CAMERA OVERLAY ============ -->
+<canvas id="noise" width="320" height="180" aria-hidden="true"></canvas>
+<div class="lines" aria-hidden="true"></div>
+<header class="cam">
+  <div><p><b aria-hidden="true">●</b> REC</p><p id="cam">CAM 03 · PUMP ISLAND</p></div>
+  <div class="right"><p id="clock" aria-label="Your local time"></p>
+    <nav><a href="#/map">Store map</a><button id="mute" aria-pressed="false">Sound: on</button></nav></div>
+</header>
+<div class="marquee" id="marquee">
+  <h1>Schizojuice<sup>™</sup></h1>
+  <div><a class="push" href="#/inside">Push door to enter</a><p>Hear the flavor.</p></div>
+</div>
+<nav class="turns" aria-label="Look around"><a class="turn" id="turnleft" href="#/diner">‹ Left</a><a class="turn" id="turn" href="#/aisles">↻ Turn around</a><a class="turn" id="turnright" href="#/corner">Right ›</a></nav>
+<p class="swipe" id="swipe">‹ look around ›</p>
+<div class="speech" id="speech" role="status" aria-live="polite" hidden><b id="who">Clark</b><span id="words"></span></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<!-- ============ PAGES ============ -->
+<dialog class="page juice" data-page="juice" aria-labelledby="t-juice">
+  <h2 id="t-juice">The juice</h2>
+  <div class="sizes" role="group" aria-label="Size"><button data-size="full">Full carton</button><button data-size="diet">Diet</button></div>
+  <div class="shelfrow" id="flavors" role="group" aria-label="Flavors"></div>
+  <div class="feature">
+    <div class="pedestal" id="pedestal"></div>
+    <div><h3 id="f-name"></h3><p class="ftag" id="f-tag"></p><p id="f-note"></p><p id="f-warn"></p>
+      <button class="btn" id="sip">Take a sip</button></div>
+    <div class="facts"><h4>Nutrition Facts</h4><dl id="f-rows"></dl><p id="f-foot"></p><p id="f-poster"></p></div>
+  </div>
+  <p class="fine">Schizojuice is not a real drink. <s>It's not a drink.</s></p>
+</dialog>
+
+<dialog class="page tv" data-page="tv" aria-labelledby="t-tv">
+  <h2 id="t-tv">The TV behind the counter</h2>
+  <div class="crt"><div class="tube" id="tube"><canvas id="bigtv" width="160" height="90" aria-hidden="true"></canvas><button class="btn" id="power">Turn it on</button></div></div>
+  <p>Schizojuice streams on Twitch. If the TV only shows static, the store is closed. <s>Keep watching the static.</s></p>
+  <p class="links"><a class="btn" data-link="twitch">Channel 3: Twitch</a><a class="btn alt" data-link="youtube">Channel 4: YouTube</a></p>
+  <p class="fine">Turning it on loads the player from Twitch. YouTube is the daytime version: warm, friendly, and no figures in the windows (that we know of).</p>
+</dialog>
+
+<dialog class="page receipt" data-page="receipt" aria-labelledby="t-receipt">
+  <h2 id="t-receipt">Gas-N-Go</h2>
+  <p class="mid">Open 24 hrs* <br>*3 AM only</p>
+  <p class="mid" id="r-date"></p>
+  <ul>
+    <li><a data-link="twitch">Twitch</a><i></i><span>0.00</span></li>
+    <li><a data-link="youtube">YouTube</a><i></i><span>0.00</span></li>
+    <li><a data-link="discord">Discord</a><i></i><span>0.00</span></li>
+    <li><a data-link="bluesky">Bluesky</a><i></i><span>0.00</span></li>
+    <li><a data-link="instagram">Instagram</a><i></i><span>0.00</span></li>
+    <li>Juice<i></i><span>?.??</span></li>
+    <li class="unknown">Unknown item (1)<i></i><span>6.66</span></li>
+  </ul>
+  <p class="total"><span>You owe</span><span>us</span></p>
+  <p class="mid">Your cashier today was Clark.<br><s>And tomorrow.</s></p>
+  <div class="barcode" aria-hidden="true"></div>
+  <p class="mid">No refunds. Have a nice night.</p>
+</dialog>
+
+<dialog class="page phone" data-page="phone" aria-labelledby="t-phone">
+  <h2 id="t-phone">*click* … Hello?</h2>
+  <p>You've reached the Schizojuice Discord, the after-hours hangout. Get pinged when the store opens, talk with the other customers, and grab a name tag.</p>
+  <p>Nobody's checked the back room in a while, so go have a look.</p>
+  <p class="links"><a class="btn" data-link="discord">Join the Discord</a><a class="btn alt" href="#/policy">Read the store policy</a></p>
+  <p class="fine"><s>The phone line was cut years ago.</s></p>
+</dialog>
+
+<dialog class="page policy" data-page="policy" aria-labelledby="t-policy">
+  <h2 id="t-policy">Store policy</h2>
+  <p>For the Discord, and for chat when it comes to stream stuff.</p>
+  <h3>Shop in the right aisle</h3><p>Every channel has its own aisle. Stream talk goes in stream talk, memes go with the memes. Not sure? Ask Schizojuice or a Moderator. (Don't ask Clark. He's on break.)</p>
+  <h3>Be civil to fellow customers</h3><p>This is a community, so treat it like one. If what you do makes someone feel unsafe or uncomfortable, you'll face consequences based on how serious it is.</p>
+  <h3>Keep it clean</h3><p>No NSFW, gore or shock content. The juice is weird enough already.</p>
+  <h3>No unattended advertising</h3><p>Don't drop self-promo or other server invites without asking a Moderator first. Flyers left on the register will be thrown away.</p>
+  <h3>Follow the bigger rules too</h3><p>Discord's and Twitch's Terms of Service and Community Guidelines apply here.</p>
+  <p class="fine">Thank you for shopping at Gas-N-Go. We never close. <s>We're always closed.</s></p>
+</dialog>
+
+<dialog class="page about" data-page="about" aria-labelledby="t-about">
+  <h2 id="t-about">Employee file</h2>
+  <div class="file">
+    <div class="idphoto" id="photo"></div>
+    <dl><dt>Name</dt><dd>Schizojuice</dd><dt>Technical name</dt><dd>Original Static</dd><dt>Position</dt><dd>Streamer. Also a carton.</dd><dt>Shift</dt><dd>Whenever the sign says OPEN <s>and once when it didn't</s></dd><dt>Coworkers</dt><dd>Clark, the clerk</dd><dt>Known for</dt><dd>Blinking. <s>Cartons shouldn't.</s></dd></dl>
+  </div>
+  <p>Hi! I'm Schizojuice, and this is my gas station. I stream live on Twitch, and the cozy daytime side of things is on YouTube. Look around, press things, and stay as long as you like. <s>Longer.</s></p>
+  <p class="links"><a class="btn" data-link="twitch">Watch on Twitch</a><a class="btn alt" href="#/receipt">All my links</a></p>
+</dialog>
+
+<dialog class="page capsules" data-page="capsules" aria-labelledby="t-capsules">
+  <h2 id="t-capsules">Emote capsules</h2>
+  <div class="prize" id="prize"><p>Turn the knob and see who falls out.</p></div>
+  <p class="links"><button class="btn" id="knob">Turn the knob</button></p>
+  <p id="found" role="status"></p>
+  <div class="collection" id="collection"></div>
+  <p class="fine">Want to use them in chat? They're Schizojuice's emotes on Twitch, and subscribers can use them all over Twitch and Discord.</p>
+</dialog>
+
+<dialog class="page missing" data-page="missing" aria-labelledby="t-missing">
+  <h2 id="t-missing">Missing</h2>
+  <div class="mugshot"><svg id="mug" viewBox="0 0 200 180" role="img" aria-label="A dark figure with two white eyes"><g><circle cx="100" cy="72" r="34" fill="#1d0f2e"/><path d="M42 190Q42 106 100 106T158 190Z" fill="#1d0f2e"/><circle cx="88" cy="70" r="6" fill="#fff"/><circle cx="112" cy="70" r="6" fill="#fff"/></g></svg></div>
+  <p class="huge">Have you seen me?</p>
+  <dl><dt>Name</dt><dd>???</dd><dt>Height</dt><dd>Taller than last time</dd><dt>Last seen</dt><dd id="lastseen"></dd></dl>
+  <p id="mugnote"></p>
+</dialog>
+
+<dialog class="page backroom" data-page="backroom" aria-labelledby="t-back">
+  <div class="eyes" id="eyes" aria-hidden="true"></div>
+  <h2 id="t-back">You're early for your shift.</h2>
+  <div class="timecard"><h3>Time card</h3><dl><dt>Employee</dt><dd>You</dd><dt>Hired</dt><dd id="hired"></dd><dt>Shifts worked</dt><dd id="shifts"></dd><dt>Breaks taken</dt><dd>0</dd><dt>Quit</dt><dd><s>not an option</s></dd></dl></div>
+  <p>Hardly anyone finds this room. It's only unlocked from 3 to 4 AM. Don't tell Clark. <s>He's standing behind you.</s></p>
+</dialog>
+
+<dialog class="page aisle" data-page="snacks" aria-labelledby="t-snacks">
+  <h2 id="t-snacks">Aisle 1: snacks</h2>
+  <p>Everything the road needs you to eat.</p>
+  <div class="goods" data-goods="snacks"></div>
+  <p class="shopnote" role="status" data-note="snacks">Pick something up. It goes on your receipt.</p>
+  <p class="links"><a class="btn" href="#/receipt">Take it to the register</a></p>
+</dialog>
+
+<dialog class="page aisle" data-page="supplies" aria-labelledby="t-supplies">
+  <h2 id="t-supplies">Aisle 2: road supplies</h2>
+  <p>For the long drive home. <s>You've been driving a while.</s></p>
+  <div class="goods" data-goods="supplies"></div>
+  <p class="shopnote" role="status" data-note="supplies">Pick something up. It goes on your receipt.</p>
+  <p class="links"><a class="btn" href="#/receipt">Take it to the register</a></p>
+</dialog>
+
+<dialog class="page restroom" data-page="restroom" aria-labelledby="t-restroom">
+  <h2 id="t-restroom">Restroom</h2>
+  <div class="tiles">
+    <div class="basin"><button id="mirror" aria-label="Look in the mirror"><svg viewBox="0 0 200 190" aria-hidden="true"><g class="behind"><circle cx="146" cy="70" r="21" fill="#0c0714"/><path d="M106 190Q106 92 146 92T186 190Z" fill="#0c0714"/><circle cx="139" cy="69" r="4" fill="#fff"/><circle cx="153" cy="69" r="4" fill="#fff"/></g><circle cx="84" cy="94" r="30" fill="#8295a5"/><path d="M30 190Q30 126 84 126T138 190Z" fill="#8295a5"/><path d="M14 60L60 10M14 90L92 10" stroke="#fff" stroke-width="7" opacity=".6"/></svg></button>
+      <button id="faucet" aria-label="Turn the faucet" aria-pressed="false"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="stream" d="M100 36V78" stroke="#a6f03c" stroke-width="12"/><g stroke="#1d0f2e" stroke-width="5"><path d="M92 8H108V22H116V38H84V22H92Z" fill="#c9c6bc"/><path d="M14 58H186Q180 104 128 104H72Q20 104 14 58Z" fill="#fff"/></g><path class="stream" d="M100 34V62" stroke="#a6f03c" stroke-width="12"/></svg></button></div>
+    <div class="stalls"><button data-stall="0"><span>1</span></button><button data-stall="1"><span>2</span></button><button data-stall="2"><span>3</span></button></div>
+  </div>
+  <p id="restnote" role="status">Employees must wash hands. So should you.</p>
+  <p class="fine">Written on the wall: "for a good time, don't call." <s>"he's in 1"</s></p>
+</dialog>
+
+<dialog class="page shower" data-page="shower" aria-labelledby="t-shower">
+  <h2 id="t-shower">Showers</h2>
+  <p class="board">Now serving <b id="serving">46</b></p>
+  <div class="cubicle" id="cubicle" aria-hidden="true"><svg viewBox="0 0 600 280" preserveAspectRatio="xMidYMin slice"><path d="M300 0V34" stroke="#1d0f2e" stroke-width="12"/><path d="M262 58Q262 34 300 34T338 58Z" fill="#c9c6bc" stroke="#1d0f2e" stroke-width="5"/><g class="drops" stroke="#eafcff" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 20"><path d="M272 66L232 290M286 66L266 290M300 66V290M314 66L334 290M328 66L368 290"/></g><circle cx="300" cy="266" r="12" fill="#1d0f2e"/></svg><div class="steam"></div><p id="fogtext"></p></div>
+  <p id="shownote" role="status">Showers are free for customers. Please take a number.</p>
+  <p class="links"><button class="btn" id="ticket">Take a number</button><button class="btn alt" id="water" hidden>Turn on the water</button></p>
+</dialog>
+
+<dialog class="page laundromat" data-page="laundry" aria-labelledby="t-laundry">
+  <h2 id="t-laundry">Laundry</h2>
+  <p>Pick a machine. Someone already left a quarter in all of them.</p>
+  <div class="machines"><button class="washer w1" aria-label="Machine 1"><i class="drum"></i></button><button class="washer w2" aria-label="Machine 2"><i class="drum"></i></button><button class="washer w3" aria-label="Machine 3"><i class="drum"></i></button></div>
+  <p id="washnote" role="status">Please don't leave clothes unattended. <s>They leave too.</s></p>
+</dialog>
+
+<dialog class="page rack" data-page="rack" aria-labelledby="t-rack">
+  <h2 id="t-rack">Magazine rack</h2>
+  <p>Things I wrote. Free to read, please put them back. <s>In the same order. He checks.</s></p>
+  <div class="kinds" id="kinds" role="group" aria-label="Kind"></div>
+  <ul class="issues" id="issues"></ul>
+  <p id="racknote" role="status"></p>
+</dialog>
+
+<dialog class="page read" data-page="read" aria-labelledby="t-read">
+  <p class="readmeta" id="readmeta"></p>
+  <button class="easy" id="easy" aria-pressed="false">Easy-read font</button>
+  <h2 id="t-read" tabindex="-1"></h2>
+  <p class="warning" id="readwarn" hidden></p>
+  <article id="readtext"></article>
+  <nav class="links" id="readnav" aria-label="Other posts"></nav>
+</dialog>
+
+<dialog class="page jukebox" data-page="jukebox" aria-labelledby="t-jukebox">
+  <h2 id="t-jukebox">Jukebox</h2>
+  <div class="songs" id="songs" role="group" aria-label="Songs"></div>
+  <p id="jukenote" role="status"></p>
+  <p class="links"><button class="btn alt" id="jukestop" hidden>Stop the music</button></p>
+  <a class="btn" id="spin" data-link="playlist">Open my Spotify playlist</a>
+</dialog>
+
+<dialog class="page diner" data-page="menu" aria-labelledby="t-menu">
+  <h2 id="t-menu">Diner menu</h2>
+  <p>Served all day. <s>It's always the same day.</s></p>
+  <div class="orders" id="orders"></div>
+  <p class="shopnote" id="ordernote" role="status">Order something. It goes on your receipt.</p>
+  <p class="links"><a class="btn" href="#/receipt">Ask for the check</a></p>
+</dialog>
+
+<dialog class="page damage" data-page="damage" aria-labelledby="t-damage">
+  <h2 id="t-damage">Strength tester</h2>
+  <p>Effective damage per second, for Warframe weapons. Read the numbers off your arsenal and swing!</p>
+  <div class="testing">
+    <svg id="tower" viewBox="-28 0 148 400" aria-hidden="true"><g stroke="#1d0f2e" stroke-width="5"><rect x="22" y="58" width="76" height="318" fill="#fffdf0"/><rect x="50" y="66" width="20" height="302" fill="#1d0f2e"/><circle class="gong" cx="60" cy="32" r="27" fill="#d8182e"/><path d="M8 396L20 370H100L112 396Z" fill="#7a3cc9"/><rect id="puck" x="40" y="346" width="40" height="22" rx="5" fill="#ff3fa4"/></g><g font-size="20" fill="#1d0f2e" text-anchor="end"><text x="15" y="84">1M</text><text x="15" y="133">100K</text><text x="15" y="182">10K</text><text x="15" y="230">1K</text><text x="15" y="279">100</text><text x="15" y="328">10</text></g></svg>
+    <form id="damageform" novalidate><div class="dials"><label for="d-rate">Fire rate</label><input type="number" inputmode="decimal" id="d-rate" step="any" min="0" value="0"><label for="d-multi">Multishot</label><input type="number" inputmode="decimal" id="d-multi" step="any" min="0" value="0"><label for="d-crit">Crit chance (%)</label><input type="number" inputmode="decimal" id="d-crit" step="any" min="0" value="0"><label for="d-critdmg">Crit damage (x)</label><input type="number" inputmode="decimal" id="d-critdmg" step="any" min="0" value="0"><label for="d-status">Status chance (%)</label><input type="number" inputmode="decimal" id="d-status" step="any" min="0" value="0"><label for="d-damage">Damage</label><input type="number" inputmode="decimal" id="d-damage" step="any" min="0" value="0"></div>
+      <p class="links"><button class="btn">Swing!</button></p>
+      <dl class="readout"><dt>Effective DPS</dt><dd class="big" id="d-dps">0</dd><dt>Crits per second</dt><dd id="d-crits">0.00</dd><dt>Status per second</dt><dd id="d-procs">0.00</dd></dl></form>
+  </div>
+  <p class="shopnote" id="d-note" role="status">Step right up! <s>It's been practicing.</s></p>
+  <div id="d-board" hidden><h3>Scoreboard</h3><div class="wide" tabindex="0" role="region" aria-label="Scoreboard"><table id="d-history"><thead><tr><th>#</th><th>Fire rate</th><th>Multishot</th><th>Crit %</th><th>Crit dmg</th><th>Status %</th><th>Damage</th><th>DPS</th><th>Crits/s</th><th>Status/s</th></tr></thead><tbody></tbody></table></div><button class="btn alt" id="d-clear">Clear the scoreboard</button></div>
+</dialog>
+
+<dialog class="page health" data-page="health" aria-labelledby="t-health">
+  <h2 id="t-health">Free health check</h2>
+  <p>Effective hit points, for Warframe. <s>The old machine was for people.</s></p>
+  <form id="healthform" novalidate>
+    <div class="arms" id="cuff"><fieldset><legend>Your arm</legend><div class="dials"><label for="h-health1">Health</label><input type="number" inputmode="decimal" id="h-health1" step="any" min="0" value="0"><label for="h-shield1">Shield</label><input type="number" inputmode="decimal" id="h-shield1" step="any" min="0" value="0"><label for="h-armor1">Armor</label><input type="number" inputmode="decimal" id="h-armor1" step="any" min="0" value="0"></div><dl class="readout"><dt>Armor reduction</dt><dd id="h-less1">0%</dd><dt>Effective health</dt><dd class="big" id="h-total1">0</dd><div id="h-row1" hidden><dt>With Adaptation</dt><dd id="h-adapted1">0</dd></div></dl></fieldset><fieldset id=h-second hidden><legend>The other arm</legend><div class="dials"><label for="h-health2">Health</label><input type="number" inputmode="decimal" id="h-health2" step="any" min="0" value="0"><label for="h-shield2">Shield</label><input type="number" inputmode="decimal" id="h-shield2" step="any" min="0" value="0"><label for="h-armor2">Armor</label><input type="number" inputmode="decimal" id="h-armor2" step="any" min="0" value="0"></div><dl class="readout"><dt>Armor reduction</dt><dd id="h-less2">0%</dd><dt>Effective health</dt><dd class="big" id="h-total2">0</dd><div id="h-row2" hidden><dt>With Adaptation</dt><dd id="h-adapted2">0</dd></div></dl></fieldset></div>
+    <p class="checks"><label><input type="checkbox" id="h-adapt"> Adaptation (90%)</label><label><input type="checkbox" id="h-compare"> Compare two</label></p>
+    <button class="btn">Squeeze</button>
+  </form>
+  <p class="shopnote" id="h-note" role="status"></p>
+</dialog>
+
+<dialog class="page fate" data-page="warframe" aria-labelledby="t-warframe">
+  <h2 id="t-warframe">Which Warframe should you main?</h2>
+  <div class="quiz" id="w-quiz"></div>
+</dialog>
+
+<dialog class="page killer" data-page="killer" aria-labelledby="t-killer">
+  <h2 id="t-killer">Which killer are you?</h2>
+  <div class="quiz" id="k-quiz"></div>
+  <p class="fine">For Dead by Daylight. The original quiz is by Otzdarva, brought up to date by Loot.</p>
+</dialog>
+
+<dialog class="page lost" data-page="lost" aria-labelledby="t-lost">
+  <h2 id="t-lost">Lost and found</h2>
+  <p class="lostsign" id="lostsign"></p>
+  <p class="shopnote" id="lostnote" role="status"></p>
+  <div class="keys" id="keys" role="group" aria-label="Eleven lost M keys"></div>
+  <div class="goods" id="lostthings"></div>
+</dialog>
+
+<dialog class="page map" data-page="map" aria-labelledby="t-map">
+  <h2 id="t-map">Store map</h2>
+  <ul>
+    <li><a href="#/about">Name tag<span>About Schizojuice</span></a></li>
+    <li><a href="#/tv">TV<span>Watch the stream</span></a></li>
+    <li><a href="#/receipt">Register<span>All my links</span></a></li>
+    <li><a href="#/phone">Payphone<span>Discord</span></a></li>
+    <li><a href="#/rack">Magazine rack<span>Things I wrote</span></a></li>
+    <li><a href="#/lost">Lost and found<span>Mostly M's</span></a></li>
+    <li><a href="#/juice">Cooler<span>Every flavor of juice</span></a></li>
+    <li><a href="#/capsules">Capsule machine<span>Collect the emotes</span></a></li>
+    <li><a href="#/snacks">Aisle 1<span>Snacks</span></a></li>
+    <li><a href="#/supplies">Aisle 2<span>Road supplies</span></a></li>
+    <li><a href="#/jukebox">Jukebox<span>Pick a song</span></a></li>
+    <li><a href="#/menu">Diner<span>Order something</span></a></li>
+    <li><a href="#/games">Game room<span>Through the reading corner</span></a></li>
+    <li><a href="#/damage">Strength tester<span>Warframe DPS calculator</span></a></li>
+    <li><a href="#/health">Health check<span>Warframe effective HP</span></a></li>
+    <li><a href="#/warframe">Fortune teller<span>Which Warframe are you?</span></a></li>
+    <li><a href="#/killer">Arcade<span>Which killer are you?</span></a></li>
+    <li><a href="#/restroom">Restroom<span>Wash your hands</span></a></li>
+    <li><a href="#/shower">Showers<span>Take a number</span></a></li>
+    <li><a href="#/laundry">Laundry<span>Wash, dry, forget</span></a></li>
+    <li><a href="#/policy">Store policy<span>The rules</span></a></li>
+    <li><a href="#/missing">Poster<span>Have you seen me?</span></a></li>
+    <li><a href="#/backroom">Back room<span>Employees only</span></a></li>
+  </ul>
+</dialog>
+
+<noscript><div class="nojs"><h1>Schizojuice</h1><p>The store needs JavaScript to turn the lights on. You can still go here:</p><p><a href="https://www.twitch.tv/schizojuice">Twitch</a> · <a href="https://youtube.com/@schizojuice">YouTube</a> · <a href="https://discord.gg/K54Z3qNWv6">Discord</a> · <a href="https://bsky.app/profile/schizojuice.bsky.social">Bluesky</a> · <a href="https://instagram.com/schizojuice">Instagram</a></p></div></noscript>
+<script src="js/sounds.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/jukebox.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/games.js"></script>
+<script src="js/store.js"></script>
 </body>
-
 </html>
