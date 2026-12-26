@@ -1,0 +1,139 @@
+[
+ {
+  "slug": "bump-in-the-night",
+  "title": "Bump in the Night",
+  "date": "2026-07-07",
+  "kind": "AshHaven",
+  "part": 7,
+  "blurb": "Myra gasps to life. She was late.",
+  "words": 790
+ },
+ {
+  "slug": "tales-of-tavlan",
+  "title": "Tales of Tavlan",
+  "date": "2026-07-07",
+  "kind": "AshHaven",
+  "hidden": true,
+  "warning": "slavery, violence",
+  "blurb": "The sun beats down on the dusty town square of Gelerra, a city known for its neighborly populace and its strong drink, despite its sinister…",
+  "words": 994
+ },
+ {
+  "slug": "jailbroken",
+  "title": "Jailbroken",
+  "date": "2026-05-28",
+  "kind": "AshHaven",
+  "part": 6,
+  "warning": "gore",
+  "blurb": "The guards sit in the intake area, at an old wooden table in rickety chairs. The hobgoblin and tiefling that arrested Leaf and Canary chat…",
+  "words": 771
+ },
+ {
+  "slug": "stone-and-company",
+  "title": "Stone and Company",
+  "date": "2026-05-27",
+  "kind": "AshHaven",
+  "part": 5,
+  "blurb": "The warforged’s eyes slide open, his joints creak as they unlock. Leaf was awake. He’s surrounded by dark stone, absorbing what dim light…",
+  "words": 838
+ },
+ {
+  "slug": "dawn-of-a-new-gelerra",
+  "title": "Dawn of a New Gelerra",
+  "date": "2026-05-20",
+  "kind": "AshHaven",
+  "part": 4,
+  "blurb": "The two miners have been traveling down the road for a little over a day, not stopping for sleep, as neither of them needs it.",
+  "words": 769
+ },
+ {
+  "slug": "the-unseen",
+  "title": "The Unseen",
+  "date": "2026-05-15",
+  "kind": "AshHaven",
+  "part": 3,
+  "blurb": "Leaf gathers his stuff to finally leave town. He’s not sure what to bring — not that he needs much, since he doesn’t need food or sleep.",
+  "words": 760
+ },
+ {
+  "slug": "new-faces-old-friends",
+  "title": "New Faces, Old Friends",
+  "date": "2026-04-03",
+  "kind": "Warframe",
+  "part": 3,
+  "blurb": "The detective had been helping the strange botanist. The Grineer had made an injector to poison the forests to kill the trees and plants so…",
+  "words": 682
+ },
+ {
+  "slug": "the-cave-dwelling-pumpkin",
+  "title": "The Cave Dwelling Pumpkin",
+  "date": "2026-03-13",
+  "kind": "One-shot",
+  "warning": "child abuse, gore, suicide",
+  "blurb": "\"THOMAS!?\" The shout echoes down the staircase, followed by a door slam.",
+  "words": 815
+ },
+ {
+  "slug": "understanding",
+  "title": "Understanding",
+  "date": "2025-12-19",
+  "kind": "Warframe",
+  "part": 2,
+  "blurb": "\"A while ago, you mentioned protecting the forest.\" The detective says before continuing: \"Are you here protecting these woods from people,…",
+  "words": 539
+ },
+ {
+  "slug": "now",
+  "title": "Now.",
+  "date": "2025-12-19",
+  "kind": "AshHaven",
+  "part": 2,
+  "blurb": "later. Later. LATER.",
+  "words": 409
+ },
+ {
+  "slug": "the-detective-and-the-apothecary",
+  "title": "The Detective and The Apothecary",
+  "date": "2025-12-19",
+  "kind": "Warframe",
+  "part": 1,
+  "blurb": "The air hung heavy with the scent of herbs and incense, starkly contrasting the detective's usual jobs. She stood in the dimly lit…",
+  "words": 607
+ },
+ {
+  "slug": "later",
+  "title": "Later...",
+  "date": "2025-12-19",
+  "kind": "AshHaven",
+  "part": 1,
+  "blurb": "Leaf’s eyes slid open like a camera shutter, the dim glow in his eyes brightened slightly. He was finally awake. He let out something akin…",
+  "words": 343
+ },
+ {
+  "slug": "medical-malpractice",
+  "title": "Medical Malpractice",
+  "date": "2025-12-19",
+  "kind": "Commission",
+  "adults": true,
+  "warning": "torture, gore, nudity, drugs",
+  "blurb": "A Fallout-themed writing commission. Not suitable for all audiences.",
+  "words": 795
+ },
+ {
+  "slug": "for-the-queens",
+  "title": "For The Queens!",
+  "date": "2025-12-19",
+  "kind": "Warframe",
+  "blurb": "Your fellow Brothers and Sisters were ordered to build a ship-killer platform because of a nearby Corpus outpost. Their ships may have been…",
+  "words": 212
+ },
+ {
+  "slug": "fragmented-minds",
+  "title": "Fragmented Minds",
+  "date": "2025-04-05",
+  "kind": "Fan chapter",
+  "blurb": "A fan-made Dead by Daylight chapter: a killer, a survivor and a map.",
+  "cover": "fm-keyart.webp",
+  "words": 525
+ }
+]

@@ -1,0 +1,6 @@
+# has private keys in it, never commit it
+/Twitch Stuff
+# unfinished posts stay on this computer
+/drafts
+# the old site, kept as a backup
+/Backup

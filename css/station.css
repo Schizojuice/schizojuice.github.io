@@ -1,0 +1,147 @@
+/* The gas station outside. Same drawing as "Gas-N-Go background.html". */
+.scene{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;
+  font-family:"VT323","DejaVu Sans Mono",monospace;background:#05030a}
+.abs{position:absolute}
+
+/* ================= SKY ================= */
+.sky{position:absolute;inset:0 0 290px 0;
+  background:linear-gradient(180deg,#030208 0%,#0d0820 45%,#20143a 80%,#3a2347 100%)}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes twinkle{0%,100%{opacity:var(--o)}50%{opacity:.08}}
+.moon{left:1060px;top:60px;width:54px;height:54px;border-radius:50%;
+  box-shadow:inset -12px 4px 0 0 #e8e2c8;filter:drop-shadow(0 0 12px rgba(232,226,200,.35));opacity:.85}
+.hills{left:0;top:360px;width:1280px;height:80px}
+
+/* ================= GROUND & ROAD ================= */
+.ground{left:0;top:430px;width:1280px;height:290px;background:linear-gradient(180deg,#0e0b14 0%,#09080c 100%)}
+.lot{left:120px;top:500px;width:900px;height:90px;border-radius:50%;
+  background:radial-gradient(ellipse at center,#1b1a1f 0%,#121117 55%,transparent 72%)}
+.road{left:0;top:0;width:1280px;height:720px}
+.fog{left:-400px;top:395px;width:2080px;height:90px;opacity:.35;filter:blur(8px);
+  background:repeating-linear-gradient(90deg,rgba(150,130,190,.0) 0 120px,rgba(150,130,190,.35) 220px,rgba(150,130,190,0) 380px);
+  animation:fog 60s linear infinite}
+@keyframes fog{to{transform:translateX(380px)}}
+
+/* ================= STORE ================= */
+.store{left:700px;top:338px;width:260px;height:190px;background:linear-gradient(180deg,#2c2733,#1c1922);border-top:6px solid #3d3646}
+.store .bricks{position:absolute;inset:0;opacity:.25;
+  background:repeating-linear-gradient(0deg,transparent 0 13px,#000 13px 14px),
+             repeating-linear-gradient(90deg,transparent 0 27px,#000 27px 28px)}
+.martsign{left:24px;top:12px;width:150px;height:30px;background:#141118;border:2px solid #3b3445;
+  color:#3e3a2a;font-size:20px;line-height:26px;text-align:center;letter-spacing:2px;white-space:nowrap;overflow:hidden}
+.window{left:14px;top:58px;width:160px;height:92px;overflow:hidden;border:4px solid #3b3445;
+  background:linear-gradient(180deg,#e6ffd8 0%,#bfe8b4 100%);animation:winbuzz 9s steps(1) infinite}
+.window .shelf{position:absolute;left:8px;right:8px;height:10px;background:#7da77a;border-bottom:3px solid #5e815c}
+.window .poster{position:absolute;right:8px;top:8px;width:26px;height:32px;background:#f4ffe6;border:1px solid #333;
+  font-size:7px;line-height:7px;text-align:center;color:#111;padding-top:2px}
+.window .poster::after{content:"";position:absolute;left:8px;top:13px;width:9px;height:9px;border-radius:50%;background:#111;
+  box-shadow:0 9px 0 3px #111}
+.open{left:20px;top:10px;font-size:26px;color:#ff3b5c;letter-spacing:2px;
+  text-shadow:0 0 6px #ff3b5c,0 0 14px #ff3b5c;animation:neon 5s steps(1) infinite}
+.door{left:192px;top:58px;width:54px;height:132px;background:linear-gradient(180deg,#cdeec2,#9fcb98);border:4px solid #3b3445}
+.door::after{content:"";position:absolute;left:6px;right:6px;top:60px;height:5px;background:#555}
+@keyframes winbuzz{0%,100%{filter:none}43%{filter:brightness(.55)}44%{filter:none}71%{filter:brightness(.7)}72%{filter:none}}
+@keyframes neon{0%,100%{opacity:1}12%{opacity:.25}13%{opacity:1}14%{opacity:.2}16%{opacity:1}63%{opacity:.4}64%{opacity:1}}
+.winglow{left:690px;top:390px;width:290px;height:200px;
+  background:radial-gradient(ellipse at 45% 30%,rgba(210,255,190,.22),transparent 65%)}
+
+/* ================= VENDING MACHINE ================= */
+.vend{left:972px;top:432px;width:52px;height:94px;background:#1d0f2e;border:3px solid #0c0614;border-radius:3px}
+.vend .face{position:absolute;left:4px;top:4px;width:30px;height:72px;
+  background:linear-gradient(180deg,#c8ff7a,#8be03a);box-shadow:0 0 14px rgba(182,255,106,.8);animation:vend 7s steps(1) infinite}
+.vend .face::before{content:"";position:absolute;left:4px;top:24px;width:22px;height:12px;border-radius:50%;background:#fff;border:2px solid #1d0f2e}
+.vend .face::after{content:"";position:absolute;left:11px;top:26px;width:8px;height:8px;border-radius:50%;background:#7a3cc9}
+.vend .logo{position:absolute;left:5px;top:6px;width:28px;font-size:8px;line-height:8px;color:#1d0f2e;text-align:center;font-weight:bold}
+.vend .btns{position:absolute;right:3px;top:8px;width:9px;height:40px;
+  background:repeating-linear-gradient(180deg,#ff3fa4 0 4px,transparent 4px 8px)}
+.vend .slot{position:absolute;left:4px;bottom:4px;width:38px;height:9px;background:#000}
+.vendglow{left:930px;top:420px;width:140px;height:150px;background:radial-gradient(ellipse,rgba(182,255,106,.22),transparent 65%)}
+@keyframes vend{0%,100%{filter:none}50%{filter:brightness(1.25)}51%{filter:none}}
+
+/* ================= CANOPY ================= */
+.pillar{top:292px;width:18px;height:250px;background:linear-gradient(90deg,#4a4653,#77727f 40%,#3a3642)}
+.fascia{left:200px;top:248px;width:500px;height:40px;background:linear-gradient(180deg,#e9e7df,#c9c6bc);
+  border-bottom:7px solid #6fbf2a;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  color:#3f7314;font-size:30px;letter-spacing:3px}
+.fascia small{font-size:14px;letter-spacing:1px;color:#777}
+.under{left:206px;top:288px;width:488px;height:10px;background:#55515c}
+.panel{top:291px;width:70px;height:6px;background:#fffbe8;box-shadow:0 0 18px 6px rgba(240,255,220,.9)}
+.cone{top:296px;width:240px;height:250px;margin-left:-120px;
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(235,255,215,.42),rgba(235,255,215,.04) 90%)}
+.pool{top:505px;width:300px;height:80px;margin-left:-150px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(225,250,205,.38),rgba(225,250,205,.08) 55%,transparent 70%)}
+.L2{animation:bad 6.3s steps(1) infinite}
+@keyframes bad{0%,100%{opacity:1}22%{opacity:.15}23%{opacity:1}24%{opacity:.3}26%{opacity:1}
+  61%{opacity:.5}62%{opacity:1}88%{opacity:.1}89%{opacity:1}90%{opacity:.2}93%{opacity:1}}
+
+/* pumps */
+.island{top:528px;width:96px;height:14px;background:#2d2a33;border-top:3px solid #c7c3b6}
+.pump{top:440px;width:44px;height:90px;background:linear-gradient(90deg,#c9c6bc,#efede6 50%,#b5b1a6);border-radius:4px 4px 0 0}
+.pump .scr{position:absolute;left:7px;top:10px;width:30px;height:16px;background:#0b1a0b;color:#8bff5a;font-size:13px;line-height:16px;text-align:center}
+.pump .num{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:22px;color:#3f7314}
+.pump .stripe{position:absolute;left:0;right:0;top:58px;height:6px;background:#6fbf2a}
+.pump .ooo{position:absolute;left:3px;top:36px;width:38px;background:#d81b2c;color:#fff;font-size:10px;line-height:10px;text-align:center;transform:rotate(-8deg);padding:1px 0}
+.hose{top:458px;width:16px;height:40px;border:3px solid #111;border-left:none;border-radius:0 12px 12px 0}
+
+/* moths */
+.moth{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff8d8;box-shadow:0 0 3px #fff;
+  animation:orbit var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes orbit{0%{transform:rotate(0deg) translateX(var(--r)) rotate(0deg) translateY(0)}
+  50%{transform:rotate(180deg) translateX(calc(var(--r) * .6)) rotate(-180deg) translateY(6px)}
+  100%{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg) translateY(0)}}
+
+/* ================= PRICE SIGN ================= */
+.signpole{left:92px;top:270px;width:14px;height:290px;background:linear-gradient(90deg,#3a3642,#6a6573,#2e2b35)}
+.sign{left:28px;top:96px;width:142px;height:182px;background:#141118;border:4px solid #3b3445;padding:6px}
+.sign .head{height:40px;background:#e9e7df;color:#3f7314;font-size:30px;line-height:40px;text-align:center;letter-spacing:0;white-space:nowrap;overflow:hidden}
+.sign .head span.dead{animation:dead 4s steps(1) infinite}
+@keyframes dead{0%,100%{color:#3f7314}30%{color:#bdbab0}31%{color:#3f7314}32%{color:#bdbab0}60%{color:#bdbab0}62%{color:#3f7314}}
+.sign .row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;color:#d9d6cc;font-size:16px}
+.sign .led{color:#ff3b3b;font-size:26px;text-shadow:0 0 6px #ff2020;background:#0a0000;padding:0 4px;min-width:62px;text-align:right}
+
+/* ================= POWER STATES ================= */
+.light{transition:opacity .05s}
+.scene.off .light{opacity:0!important}
+.darkness{inset:0;background:radial-gradient(ellipse 760px 330px at 560px 440px,rgba(0,0,0,.86),rgba(0,0,0,.6) 60%,rgba(0,0,0,.25) 100%);
+  opacity:0;pointer-events:none;transition:opacity .05s}
+.scene.off .darkness{opacity:1}
+.scene.off .fascia,.scene.off .pump,.scene.off .pillar,.scene.off .island,.scene.off .open,.scene.off .window,.scene.off .door,.scene.off .sign .head,.scene.off .sign .led,.scene.off .pump .scr{filter:brightness(.12)!important;animation-play-state:paused}
+
+/* ================= THE FIGURE ================= */
+.fig{position:absolute;width:44px;height:110px;transform-origin:0 0;opacity:0;pointer-events:none}
+.fig .h{position:absolute;left:9px;top:0;width:26px;height:28px;border-radius:50%;background:#030205}
+.fig .b{position:absolute;left:0;top:24px;width:44px;height:86px;border-radius:22px 22px 4px 4px;background:#030205}
+.fig.show .h,.fig.show .b{box-shadow:0 0 10px 1px rgba(150,120,220,.18)}
+.fig .e{position:absolute;left:13px;top:10px;width:18px;display:flex;justify-content:space-between}
+.fig .e i{width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.9),0 0 14px 4px rgba(200,180,255,.5)}
+.fig.show{opacity:.92}
+.fig.show .e i{animation:eyeblink 1.4s steps(1) infinite}
+@keyframes eyeblink{0%,100%{opacity:1}70%{opacity:0}74%{opacity:1}}
+.winfig{position:absolute;left:60px;top:22px;width:30px;height:80px;opacity:0;transition:opacity .08s}
+.winfig .h{position:absolute;left:6px;top:0;width:18px;height:20px;border-radius:50%;background:#0c1a0c}
+.winfig .b{position:absolute;left:0;top:16px;width:30px;height:70px;border-radius:15px 15px 0 0;background:#0c1a0c}
+.winfig .e{position:absolute;left:9px;top:7px;width:12px;display:flex;justify-content:space-between}
+.winfig .e i{width:3px;height:3px;border-radius:50%;background:#fff}
+.winfig.show{opacity:.95}
+
+/* ================= LIVE BACKGROUND ================= */
+.note{display:none;position:absolute;left:5px;top:16px;width:36px;padding:3px 0;background:#fffdf0;color:#222;font-size:9px;line-height:9px;text-align:center;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.scene.off .note{filter:brightness(.15)}
+.t-break .note{display:block}
+.t-closing .open{left:12px;font-size:22px}
+
+/* the sky and the daylight; the colors and --day (0 night, 1 day) are set by the clock in the script */
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 80%,var(--sky4) 100%)}
+#stars{opacity:var(--stars)}
+.moon{left:0;top:0;opacity:calc(var(--stars) * .85)}
+.sun{left:0;top:0;width:64px;height:64px;border-radius:50%;background:var(--sun);box-shadow:0 0 40px 14px var(--sun),0 0 140px 60px var(--sunglow)}
+.clouds{inset:0;opacity:calc(var(--day) * .75)}
+.cloud{position:absolute;height:26px;border-radius:50%;background:#fff;filter:blur(9px);animation:cloud var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes cloud{from{transform:translateX(-400px)}to{transform:translateX(1400px)}}
+.ground{background:linear-gradient(180deg,var(--ground1),var(--ground2))}
+.lot{background:radial-gradient(ellipse at center,var(--lot1) 0%,var(--lot2) 55%,transparent 72%)}
+.store{background:linear-gradient(180deg,var(--store1),var(--store2));border-top-color:var(--store3)}
+.fog{opacity:calc(.35 - var(--day) * .3)}
+.cone,.pool,.winglow,.vendglow,#moths{filter:opacity(calc(1 - var(--day) * .92))}
+.scene.off .darkness{opacity:calc(1 - var(--day) * .45)}

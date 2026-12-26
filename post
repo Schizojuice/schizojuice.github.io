@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Posts for the magazine rack.
+
+  ./post new "My title"     start a draft and open it
+  ./post publish my-title   move a draft onto the rack
+  ./post                    refresh the rack after editing or deleting a post
+
+More details you can add at the top of a post:
+  Part: 3        a chapter: links to the ones before and after it, of the same Kind
+  Warning: gore  a content warning
+  Adults: yes    wrapped in paper, asks for 18+ before it opens
+  Hidden: yes    not on the rack; found between the cushions of the armchair
+
+Drafts stay on this computer (git ignores the drafts folder). Nothing goes
+online until the site is committed and pushed.
+"""
+import datetime, json, re, shutil, subprocess, sys, unicodedata
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+POSTS, DRAFTS = HERE / 'posts', HERE / 'drafts'
+FIELDS = ('title', 'date', 'kind', 'blurb', 'warning', 'cover', 'part', 'adults', 'hidden')
+NEW = """Title: {title}
+Date: {date}
+Kind: Story
+Blurb:
+Warning:
+Cover:
+
+Write here.
+"""
+
+
+def slugify(text):
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower().replace("'", '')
+    return re.sub(r'[^a-z0-9]+', '-', text).strip('-')[:60].strip('-') or 'post'
+
+
+def read(path):
+    """The lines at the top, up to the first empty one, are the details. The rest is the post."""
+    top, _, text = path.read_text(encoding='utf-8-sig').replace('\r\n', '\n').partition('\n\n')
+    info = {}
+    for line in top.splitlines():
+        key, colon, value = line.partition(':')
+        if not colon or key.strip().lower() not in FIELDS:
+            sys.exit(f'{path.name}: "{line}" is not one of the details at the top ({", ".join(FIELDS)}).\n'
+                     'Is the empty line between the details and the text missing?')
+        if value.strip():
+            info[key.strip().lower()] = value.strip()
+    if 'title' not in info:
+        sys.exit(f'{path.name} needs a "Title:" line at the top.')
+    try:
+        datetime.date.fromisoformat(info.get('date', ''))
+    except ValueError:
+        sys.exit(f'{path.name} needs a date like this: "Date: 2026-12-25".')
+    if 'part' in info:
+        if not info['part'].isdigit():
+            sys.exit(f'{path.name}: "Part:" has to be a number.')
+        info['part'] = int(info['part'])
+    for key in ('adults', 'hidden'):
+        if key in info:
+            info[key] = info[key].lower() in ('yes', 'true', '1')
+    return info, text
+
+
+def refresh():
+    for folder in (POSTS, DRAFTS):
+        folder.mkdir(exist_ok=True)
+        issues = []
+        for path in folder.glob('*.md'):
+            if path.stem != slugify(path.stem):
+                sys.exit(f'Please rename {path.name} to {slugify(path.stem)}.md (small letters, numbers and dashes only).')
+            info, text = read(path)
+            if 'blurb' not in info and info.get('adults'):
+                info['blurb'] = 'Ask at the counter.'
+            if 'blurb' not in info:
+                first = next((p for p in re.split(r'\n\s*\n', text) if p.strip() and p.strip()[0] not in '#!->'), '')
+                plain = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', ' '.join(first.split())).replace('*', '')
+                plain = re.sub(r'~~.*?~~', '', plain).strip()
+                info['blurb'] = plain if len(plain) < 140 else plain[:140].rsplit(' ', 1)[0] + '…'
+            issues.append({'slug': path.stem, **info, 'words': len(text.split())})
+        issues.sort(key=lambda i: (i['date'], i.get('part', 0), i['slug']), reverse=True)
+        (folder / 'list.json').write_text(json.dumps(issues, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        print(f'{folder.name}: {len(issues)}')
+
+
+def new(title):
+    DRAFTS.mkdir(exist_ok=True)
+    path = DRAFTS / (slugify(title) + '.md')
+    if path.exists() or (POSTS / path.name).exists():
+        sys.exit(f'There is already a post called {path.stem}.')
+    path.write_text(NEW.format(title=' '.join(title.split()), date=datetime.date.today()), encoding='utf-8')
+    refresh()
+    print(f'Your draft: {path}\nWhen it is ready: ./post publish {path.stem}')
+    if shutil.which('xdg-open') and sys.stdout.isatty():
+        subprocess.Popen(['xdg-open', path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def publish(name):
+    name = slugify(Path(name).stem)
+    path = DRAFTS / (name + '.md')
+    if not path.exists():
+        waiting = ', '.join(sorted(p.stem for p in DRAFTS.glob('*.md'))) or 'none'
+        sys.exit(f'No draft called {name}. Drafts: {waiting}')
+    info, text = read(path)
+    pictures = {Path(p).name for p in re.findall(r'!\[[^\]]*\]\(([^)\s]+)\)', text) + [info.get('cover', '')] if p and '://' not in p}
+    moving = [path] + [DRAFTS / p for p in sorted(pictures) if (DRAFTS / p).exists()]
+    for p in pictures:
+        if not (DRAFTS / p).exists() and not (POSTS / p).exists():
+            sys.exit(f'The picture {p} is not in the drafts folder.')
+    POSTS.mkdir(exist_ok=True)
+    for file in moving:
+        if (POSTS / file.name).exists():
+            sys.exit(f'There is already a {file.name} in posts. Nothing was moved.')
+    for file in moving:
+        shutil.move(file, POSTS / file.name)
+    refresh()
+    print(f'On the rack: {info["title"]}\nTo put it online:\n  git add posts && git commit -m "New post" && git push\nIts link: https://schizojuice.rest/#/read/{name}')
+
+
+args = sys.argv[1:]
+if not args:
+    refresh()
+elif args[0] == 'new' and len(args) > 1:
+    new(' '.join(args[1:]))
+elif args[0] == 'publish' and len(args) == 2:
+    publish(args[1])
+else:
+    sys.exit(__doc__.strip())
