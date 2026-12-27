@@ -64,6 +64,12 @@ button.hot{border:0;padding:0;font:inherit}
 .onbreak .backin{display:block}
 .onbreak .clark.up~.backin{display:none}
 .ajar{display:none}.at3 .ajar{display:block}
+/* the wall clock: green and cream, but from 3 to 4 AM it's red and every number is a 3 */
+#wallclock .hint{top:calc(100% + 4px)} /* below the 6 */
+#wallclock .face{fill:#fffdf0}#wallclock .ring{stroke:#6abf2a}#wallclock .nums{fill:#1d0f2e}#wallclock .red{fill:#d8182e}#wallclock .threes{display:none;fill:#ff5a66}
+#wallclock .hand{stroke:#1d0f2e;stroke-linecap:round}#wallclock #secondhand{stroke:#d8182e}
+.at3 #wallclock .face{fill:#2a0610}.at3 #wallclock .ring{stroke:#ff2b3d;filter:drop-shadow(0 0 4px #ff2b3d)}.at3 #wallclock .nums{display:none}.at3 #wallclock .threes{display:block}
+.at3 #wallclock .hand{stroke:#ffd9dc}.at3 #wallclock #secondhand{stroke:#fff}
 #minitv{position:absolute;left:21px;top:30px;width:116px;height:88px;border-radius:12px;image-rendering:pixelated;pointer-events:none}
 .roomdark{position:absolute;inset:0;background:#07030f;opacity:var(--gloom);pointer-events:none;z-index:4;transition:opacity .05s}
 .dark .roomdark{opacity:.93}
@@ -76,6 +82,7 @@ button.hot{border:0;padding:0;font:inherit}
 .cam{position:fixed;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left));font:26px/1.15 var(--pixel);color:#eef4ff;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 8px #000;pointer-events:none}
 .cam b{color:#ff2b2b;animation:rec 1.2s steps(1) infinite}@keyframes rec{50%{opacity:0}}
 #cam{font-size:20px}.right{text-align:right}
+.inside #noise,.inside .lines,.inside #clock{display:none}.inside .cam>div:first-child{visibility:hidden} /* the camera only films the outside; the buttons stay */
 .cam nav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .cam nav>*{pointer-events:auto;font:20px/1 var(--pixel);padding:11px 12px;min-height:44px;display:flex;align-items:center;background:rgba(14,7,24,.82);color:var(--lime);text-decoration:none;border:2px solid var(--lime);text-shadow:none}
 .cam nav>*:hover{background:var(--lime);color:var(--ink)}

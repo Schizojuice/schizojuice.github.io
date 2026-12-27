@@ -23,6 +23,7 @@ const TIMES = { // from this hour on
 // ~~crossed out~~ is the part Clark didn't mean to say
 const CLARK = {
   hello: ["Welcome to Gas-N-Go! ~~Don't drink the juice.~~"],
+  again: ["Welcome to- Oh, it's you again. You don't remember last time, do you?"], // instead of hello, if he has greeted you on an earlier visit
   chat: [
     "Find everything okay? ~~It found you.~~",
     "Restrooms are around back! ~~Stall 1 is taken. Stall 1 is always taken.~~",
@@ -31,19 +32,33 @@ const CLARK = {
     "Lovely weather we're having! ~~I haven't been outside.~~",
     "Take your time, no rush! ~~The door only looks unlocked.~~",
     "If you need anything, just ring the bell! ~~I can hear it at home.~~",
-    "You look familiar! ~~You're on the camera a lot.~~",
     "We're hiring! ~~You already signed.~~",
     "Lost something? Check the box! ~~We have so many M's.~~",
     "There's something new on the rack! ~~You're in it.~~",
+    "I used to be a mechanic! ~~I fixed something I shouldn't have.~~",
+    "Car trouble? I used to be a mechanic! ~~That's not an engine you're hearing.~~",
+    "I love working here! ~~I don't remember starting.~~",
+    "Best first day ever! ~~It's always the first day.~~",
+    "They found my application! ~~It's my handwriting. I never wrote it.~~",
+    "The pay is great! Every hour, every day! ~~I don't know who's paying me.~~",
+    "Paid in full, right on time! ~~The envelope is always warm. Nobody brings it.~~",
+    "I get paid for 23 hours a day! ~~The lunch break is required. They were very clear about the lunch break.~~",
+    "I make $8.50 an hour! ~~I'm a millionaire.~~",
+    "Employee of the month every month for the last 23 years! ~~Except the first one, I stopped trying to run.~~",
+    "I have great dental! ~~They keep the teeth in the back room.~~",
+    "No employee discount! ~~I've paid for the same juice every day. It's always the same one.~~",
   ],
+  familiar: ["You look familiar! ~~You're on the camera a lot.~~"], // only if you've been here before: the first thing he says when you talk to him, then mixed in with chat
   break: ["I'm on my break, but sure! ~~It's been a very long five minutes.~~", "Be right with you! ~~I live under here.~~", "Ding ding! That's me! ~~Please stop.~~"],
   night: ["You're up late! ~~So is he.~~", "It's 3 AM, so we're officially open! ~~The back room is too.~~"],
   bells: ["I'm right here! ~~I've always been right here.~~", "Yes, hello! ~~It echoes in the back room.~~"],
+  trash: ["Sorry, I was just taking out the trash! ~~I don't remember throwing anything away.~~"], // for the bell, on break or not
   turned: ["You turned around! ~~It's on the sign. Rule 4.~~"],
   chair: ["Have a seat! ~~It's still warm.~~", "Comfy, right? ~~It gets attached to people.~~"],
   booth: ["Sit anywhere you like! ~~Not that one.~~", "Your server will be right with you! ~~She left in 1987.~~"],
   reserved: ["Sorry, that booth is reserved! ~~He's early.~~", "That one's taken! ~~You just can't see it yet.~~"],
   rush: ["Coming, coming! ~~I work this side too.~~", "Welcome to the diner! ~~Please pretend I wasn't just over there.~~", "Table for one? ~~Or are you both eating?~~", "Hi! Sorry! I ran! ~~Something ran with me.~~"],
+  change: ["Sorry, had to change! ~~The uniform didn't want to let go.~~", "New side, new outfit! ~~Same Clark. I checked.~~", "Do I look okay? I changed in the hallway! ~~We don't have a hallway.~~", "Ta-da! Four seconds flat! ~~Please don't ask where the hat goes.~~"],
   rushbreak: ["I was on my break! ~~I'm always on my break. I'm always here.~~", "Hi! Welcome! ~~Those were my five minutes.~~"],
   full: ["The rack is full! ~~I keep the old ones in the back. Something is reading them.~~", "We're out of room on the rack! ~~He's asking when the next one is out.~~", "Another magazine? Where do I put it? ~~I'm running out of back room.~~"],
   coffee: ["Refills are free! ~~The first cup isn't.~~", "Fresh pot! ~~Same coffee.~~"],
@@ -53,6 +68,7 @@ const CLARK = {
   floor: ["Careful, wet floor! ~~It's juice. It's warm.~~"],
   locked: ["That's just storage! ~~It opens at 3.~~", "Employees only, sorry! ~~Come back when you can't sleep.~~"],
   sip: ["Oh! You drank it! ~~I'll get the form.~~", "How is it? ~~Don't answer. It can hear.~~", "Refreshing, right? ~~Nobody knows what it is.~~"],
+  clock: ["That clock is always right! ~~It's the days that are wrong.~~", "Is it that late already? ~~It's been that late for a while.~~", "Almost time for my lunch break! ~~It watches me too.~~", "What, can't read the time? ~~Don't worry, it whispers the time.~~"],
   pump2: ["Pump 2 is ready when you are! ~~Where's your car?~~"],
   pump3: ["Pump 3 is out of order. Sorry! ~~Do not hang up the nozzle.~~"],
   sign: ["Today's juice price is a surprise! ~~It depends who's asking.~~"],
@@ -179,14 +195,20 @@ const clockText = d => `${pad(d.getHours() % 12 || 12)}:${pad(d.getMinutes())}:$
 const dateText = d => `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}`;
 const isThree = () => theTime().getHours() === 3;
 const CLARKS = [$('clark'), $('clark2')];
-{ const copy = $('clark').querySelector('svg').cloneNode(true); copy.querySelector('#pupils').removeAttribute('id'); $('clark2').firstElementChild.append(copy); }
-const CAMS = { inside: 'CAM 01 · INSIDE', aisles: 'CAM 05 · BEHIND YOU', corner: 'CAM 06 · READING', diner: 'CAM 07 · DINER', games: 'CAM 08 · GAME ROOM' };
 let shown = '', painted = -1;
-function setCam() { $('cam').textContent = CAMS[place] || TIMES[shown].cam; }
+function setCam() { $('cam').textContent = TIMES[shown].cam; }
+let slips = []; // how many seconds the wall clock's second hand is behind; now and then it ticks backward, then catches up
+function turnHands(now) {
+  const turn = (id, angle) => $(id).setAttribute('transform', `rotate(${angle} 60 60)`), m = now.getMinutes();
+  if (!slips.length && !calm && Math.random() < 1 / 45) slips = [3, 5, 2];
+  turn('hourhand', now.getHours() % 12 * 30 + m / 2); turn('minutehand', m * 6); turn('secondhand', (now.getSeconds() - (slips.shift() || 0)) * 6);
+}
 function tick() {
   const now = theTime(), h = now.getHours(), minute = h * 60 + now.getMinutes();
   $('clock').textContent = `${dateText(now)} ${clockText(now)}`;
+  turnHands(now);
   if (minute !== painted) {
+    $('wallclock').setAttribute('aria-label', `Wall clock: ${now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
     painted = minute; const day = paintSky(minute / 60);
     document.documentElement.style.setProperty('--gloom', (.2 * (1 - day)).toFixed(3));
     body.classList.toggle('at3', h === 3);
@@ -216,8 +238,15 @@ async function say(lines) {
   for (const c of CLARKS) c.classList.remove('talking');
   hush = setTimeout(() => { talking = 0; $('speech').hidden = true; $('clark').classList.toggle('up', shown !== 'break'); }, 2200 + text.length * 45);
 }
-for (const c of CLARKS) c.onclick = () => say(isThree() ? CLARK.night : CLARK.chat);
-$('bell').onclick = () => { play('bell'); say(shown === 'break' ? CLARK.break : CLARK.bells); };
+let recognized = false;
+for (const c of CLARKS) c.onclick = () => {
+  if (isThree()) return say(CLARK.night);
+  if (visits.count < 2) return say(CLARK.chat);
+  if (!recognized) { recognized = true; return say(CLARK.familiar); }
+  say([...CLARK.chat, ...CLARK.familiar]);
+};
+$('bell').onclick = () => { play('bell'); say([...(shown === 'break' ? CLARK.break : CLARK.bells), ...CLARK.trash]); };
+$('wallclock').onclick = () => say(CLARK.clock);
 $('wetfloor').onclick = () => say(CLARK.floor);
 $('pump2').onclick = async () => {
   say(CLARK.pump2); const screen = $('pump2').firstElementChild;
@@ -259,7 +288,7 @@ async function rush(where, from) { // Clark works the counter and the diner, so 
   if (where === 'diner') {
     await wait(calm ? 0 : 450); if (!here()) return;
     me.classList.add('here'); if (!calm) { me.classList.add('rushing'); steps(7, 1, .5); await wait(1150); if (!here()) return; me.classList.remove('rushing'); }
-    if (!busy()) say(shown === 'break' ? CLARK.rushbreak : CLARK.rush);
+    if (!busy()) say([...(shown === 'break' ? CLARK.rushbreak : CLARK.rush), ...CLARK.change]);
   } else if (where === 'inside' && from === 'diner' && shown !== 'break' && !calm) {
     $('clark').classList.remove('up'); steps(5, -1, .3); await wait(750); if (here()) $('clark').classList.add('up');
   } else if (where === 'games' && !played) {
@@ -273,7 +302,7 @@ function show(where) {
   for (const [name, id] of Object.entries(VIEWS)) $(id).hidden = name !== where;
   body.classList.toggle('inside', where !== 'outside'); $('turnright').href = sideAt(1); $('turn').href = sideAt(2); $('turnleft').href = sideAt(3);
   body.classList.toggle('gaming', where === 'games'); $('turn').textContent = where === 'games' ? '‹ Leave the game room' : '↻ Turn around';
-  $('speech').hidden = true; fit(); hearFrom(where); if (shown) setCam();
+  $('speech').hidden = true; fit(); hearFrom(where);
   lookAt($(VIEWS[where]), { outside: 860, inside: 780, aisles: 640, corner: innerWidth < 900 ? 512 : 640, diner: innerWidth < 900 ? 1020 : 640, games: innerWidth < 900 ? 560 : 640 }[where]);
 }
 async function walk(where) {
@@ -283,7 +312,7 @@ async function walk(where) {
   play('chime'); $('wipe').classList.add('on'); await wait(380);
   scene.classList.remove('entering'); show(where); $('wipe').classList.remove('on'); moving = false;
   route(); // in case the address changed on the way
-  if (where === 'inside' && !greeted && shown !== 'break') { greeted = true; await wait(500); if (place === 'inside' && !Object.values(pages).some(p => p.open)) say(CLARK.hello); }
+  if (where === 'inside' && !greeted && shown !== 'break') { greeted = true; await wait(500); if (place === 'inside' && !Object.values(pages).some(p => p.open)) { say(load('met', false) ? CLARK.again : CLARK.hello); save('met', true); } }
 }
 let turned = false;
 async function turn(where) {
@@ -390,7 +419,7 @@ function snow(canvas) {
   const c = canvas.getContext('2d'), img = c.createImageData(canvas.width, canvas.height), d = img.data;
   for (let i = 0; i < d.length; i += 4) { d[i] = d[i+1] = d[i+2] = Math.random() * 255; d[i+3] = 255; } c.putImageData(img, 0, 0);
 }
-function paintSnow() { snow($('noise')); if (place === 'inside') snow($('minitv')); if (pages.tv.open) snow($('bigtv')); }
+function paintSnow() { if (place === 'outside') snow($('noise')); if (place === 'inside') snow($('minitv')); if (pages.tv.open) snow($('bigtv')); }
 paintSnow(); if (!calm) setInterval(() => { if (!document.hidden) paintSnow(); }, 110);
 function tvOff() { $('tube').querySelector('iframe')?.remove(); $('power').hidden = false; }
 $('power').onclick = () => {
