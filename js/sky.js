@@ -18,9 +18,7 @@ const SKY = [
 ];
 const SUN = [5.6, 18.9], MOON = [18.9, 29.6]; // when they rise and set
 const DAYLIGHT = { // night and day colors
-  ground1: ['#0e0b14', '#a08e6c'], ground2: ['#09080c', '#75674f'], lot1: ['#1b1a1f', '#7d7b78'], lot2: ['#121117', '#77736c'],
-  road: ['#141317', '#57565a'], hill1: ['#0b0812', '#7f8a94'], hill2: ['#08060d', '#6c6f62'],
-  store1: ['#2c2733', '#9c8f94'], store2: ['#1c1922', '#7e7278'], store3: ['#3d3646', '#b9adb0'],
+  ground1: ['#0b1512', '#3f8a45'], ground2: ['#0f0e14', '#a7a196'], hill1: ['#0a1416', '#3b8a5c'],
 };
 const mix = (a, b, k) => '#' + [1, 3, 5].map(i => pad(Math.round(parseInt(a.slice(i, i+2), 16) * (1-k) + parseInt(b.slice(i, i+2), 16) * k).toString(16))).join('');
 function paintSky(hour) {

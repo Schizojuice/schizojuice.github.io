@@ -103,7 +103,7 @@ const SceneSounds = (() => {
         tone(t, 'triangle', [[0, 97], [2.6, 91]], [[0, 0], [.6, .14 * v], [2.2, .1 * v], [2.6, 0]], where);
         tone(t, 'sine', [[0, 1244], [2.2, 1228]], [[0, 0], [.08, .035 * v], [2.2, 0]], where);
         tone(t, 'sine', [[0, 1318], [2.2, 1330]], [[0, 0], [.08, .03 * v], [2.2, 0]], where);
-        if (size > 2) hiss(t + .3, [[0, 0], [.5, .5], [.9, .08], [1.3, .55], [2, 0]], 'bandpass', 2.5, [[0, 500], [.6, 1100], [1, 400], [2, 280]], where); // right at the camera
+        if (size > 2) hiss(t + .3, [[0, 0], [.5, .5], [.9, .08], [1.3, .55], [2, 0]], 'bandpass', 2.5, [[0, 500], [.6, 1100], [1, 400], [2, 280]], where); // right in front of you
       },
       breath(t, where) {
         hiss(t, [[0, 0], [.8, .32], [1.3, .05], [1.8, .36], [3, 0]], 'bandpass', 2.5, [[0, 450], [.9, 1000], [1.4, 380], [3, 260]], where);
@@ -113,7 +113,7 @@ const SceneSounds = (() => {
         crickets.gain.setTargetAtTime(1, t + rnd(2.5, 4.5), 1.6);
       },
       chime(t) { k.chime(t); },
-      step(t, near, where) { // near: 0 = far down the road, 1 = at the camera
+      step(t, near, where) { // near: 0 = far down the road, 1 = right in front of you
         const v = .1 + near * near * .75;
         tone(t, 'sine', [[0, 105], [.09, 52]], [[0, v], [.13, 0]], where);
         for (const [at, len] of [[0, .07], [.06, .1]])

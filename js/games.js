@@ -5,7 +5,7 @@ const nice = (n, most = 2) => n.toLocaleString(undefined, { maximumFractionDigit
 const make = (tag, className, text) => { const e = document.createElement(tag); if (className) e.className = className; if (text !== undefined) e.textContent = text; return e; };
 
 /* ---------- strength tester: effective damage per second ---------- */
-const SWINGS = [[1, "Not even a wobble. ~~It felt that, though.~~"], [1e3, "A gentle tap! ~~The puck sighed.~~"], [1e4, "Not bad! ~~Something under the floor looked up.~~"], [1e5, "Strong! ~~Please don't hit it when it's looking.~~"], [1e6, "So close to the bell! ~~It flinched.~~"], [Infinity, "You rang the bell! ~~It wasn't a bell.~~"]];
+const SWINGS = [[1, "Not even a wobble."], [1e3, "A gentle tap!"], [1e4, "Not bad! Something under the floor looked up."], [1e5, "Strong! Please don't hit it when it's looking."], [1e6, "So close to the bell!"], [Infinity, "You rang the bell! It wasn't a bell."]];
 let swings = 0;
 $('damageform').onsubmit = async e => {
   e.preventDefault();
@@ -20,9 +20,9 @@ $('damageform').onsubmit = async e => {
   puck.style.transform = `translateY(${-high * 292}px)`; $('d-note').innerHTML = crossed(SWINGS.find(s => dps < s[0])?.[1] || SWINGS.at(-1)[1]);
   if (dps >= 1e6) { await wait(calm ? 0 : 420); play('bell'); $('tower').classList.add('rang'); }
 };
-$('d-clear').onclick = () => { $('d-history').tBodies[0].replaceChildren(); $('d-board').hidden = true; swings = 0; $('puck').style.transform = 'none'; $('tower').classList.remove('rang'); $('d-note').innerHTML = crossed("Scoreboard cleared! ~~It remembers.~~"); };
+$('d-clear').onclick = () => { $('d-history').tBodies[0].replaceChildren(); $('d-board').hidden = true; swings = 0; $('puck').style.transform = 'none'; $('tower').classList.remove('rang'); $('d-note').innerHTML = crossed("Scoreboard cleared! It remembers."); };
 
-/* ---------- blood pressure machine: effective health ---------- */
+/* ---------- the penny scale: effective health ---------- */
 function squeeze(n) {
   const armor = num('h-armor' + n), less = armor / (armor + 300), total = num('h-health' + n) / (1 - less) + num('h-shield' + n) / (1 - .5);
   $('h-less' + n).textContent = (less * 100).toFixed(2) + '%'; $('h-total' + n).textContent = nice(total); $('h-adapted' + n).textContent = nice(total / (1 - .9));
@@ -31,8 +31,8 @@ function squeeze(n) {
 function checkup() {
   const two = $('h-compare').checked, adapted = $('h-adapt').checked, a = squeeze(1), b = squeeze(2);
   $('h-second').hidden = !two; for (const n of [1, 2]) $('h-row' + n).hidden = !adapted;
-  $('h-note').innerHTML = crossed(two && (a || b) ? (a === b ? "You're the same! ~~Exactly the same.~~" : `${a > b ? 'The first' : 'The second'} one lasts longer, by ${nice(Math.abs(a - b))}! ~~It will need to.~~`)
-    : a === 0 ? "Please put your arm in the cuff. ~~It only takes one.~~" : a < 1e3 ? "You're a little fragile! ~~It can tell.~~" : a < 1e4 ? "Perfectly healthy! ~~For now.~~" : "Very healthy! ~~The machine asked how you're still standing.~~");
+  $('h-note').innerHTML = crossed(two && (a || b) ? (a === b ? "You're the same!" : `${a > b ? 'The first' : 'The second'} one lasts longer, by ${nice(Math.abs(a - b))}! It will need to.`)
+    : a === 0 ? "Please step on the scale. One at a time." : a < 1e3 ? "You're a little fragile!" : a < 1e4 ? "Perfectly healthy! For now." : "Very healthy! The machine asked how you're still standing.");
 }
 $('healthform').oninput = checkup;
 $('healthform').onsubmit = e => { e.preventDefault(); checkup(); play('breath', 0); $('cuff').classList.remove('tight'); $('cuff').getBoundingClientRect(); $('cuff').classList.add('tight'); };
@@ -60,11 +60,11 @@ const warframe = quiz($('w-quiz'), WARFRAME_QUESTIONS, 'Card', given => {
   const score = Object.fromEntries(WARFRAMES.map(w => [w, 5]));
   for (const a of given) for (const [w, points] of Object.entries(a.points)) score[w] += points;
   const best = Math.max(...Object.values(score)), top = WARFRAMES.filter(w => score[w] === best), cards = make('ul', 'fates');
-  cards.append(...top.map(w => make('li', '', w))); const note = make('p'); note.innerHTML = crossed(top.length > 1 ? "The cards can't decide. Pick the one that looked at you. ~~One of them did.~~" : "The cards are certain! ~~They've been waiting for you.~~");
+  cards.append(...top.map(w => make('li', '', w))); const note = make('p'); note.innerHTML = crossed(top.length > 1 ? "The cards can't decide. Pick the one that looked at you." : "The cards are certain!");
   return [make('h3', '', top.length > 1 ? 'You should main one of these' : 'You should main'), cards, note];
 });
 
-/* ---------- arcade cabinet: which killer ---------- */
+/* ---------- pinball machine: which killer ---------- */
 function wanted(id, score) {
   const k = KILLERS[id], li = make('li'), img = new Image(384, 768), text = make('div'), tags = make('p', 'tags'), wiki = make('a', '', 'Wiki ›');
   img.src = `assets/killers/${id}.webp`; img.alt = ''; img.loading = 'lazy'; wiki.href = k.wiki; wiki.target = '_blank'; wiki.rel = 'noopener';

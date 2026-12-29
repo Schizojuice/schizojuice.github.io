@@ -1,49 +1,72 @@
-/* The gas station outside. Same drawing as "Gas-N-Go background.html". */
+/* The gas station outside, stuck in 1973. js/station.js draws it; this places it and lights it.
+   --day (0 night, 1 day) and the sky colors are set by the clock. Everything gets dark by itself, never with a box over the scene. */
 .scene{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;
   font-family:"VT323","DejaVu Sans Mono",monospace;background:#05030a}
 .abs{position:absolute}
+.full{left:0;top:0;width:1280px;height:720px}
+#world text,#picnic text{font-family:"Nimbus Sans","Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;font-weight:700}
+.lay{filter:brightness(calc(.27 + .73 * var(--day))) saturate(calc(.7 + .3 * var(--day))) hue-rotate(calc((1 - var(--day)) * 22deg))}
+.building{filter:brightness(calc(.44 + .56 * var(--day))) saturate(calc(.75 + .25 * var(--day)))}
+.bright,.sign,.fascia,.window,.door{filter:brightness(calc(.88 + .12 * var(--day)))}
+.lamp{opacity:calc((1 - var(--day)) * .45)}
 
 /* ================= SKY ================= */
-.sky{position:absolute;inset:0 0 290px 0;
-  background:linear-gradient(180deg,#030208 0%,#0d0820 45%,#20143a 80%,#3a2347 100%)}
+.sky{position:absolute;inset:0 0 290px 0;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 80%,var(--sky4) 100%)}
+.stars{opacity:var(--stars)}
 .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--dl)}
 @keyframes twinkle{0%,100%{opacity:var(--o)}50%{opacity:.08}}
-.moon{left:1060px;top:60px;width:54px;height:54px;border-radius:50%;
-  box-shadow:inset -12px 4px 0 0 #e8e2c8;filter:drop-shadow(0 0 12px rgba(232,226,200,.35));opacity:.85}
-.hills{left:0;top:360px;width:1280px;height:80px}
+.moon{left:0;top:0;width:54px;height:54px;border-radius:50%;opacity:calc(var(--stars) * .85);
+  box-shadow:inset -12px 4px 0 0 #e8e2c8;filter:drop-shadow(0 0 12px rgba(232,226,200,.35))}
+.sun{left:0;top:0;width:64px;height:64px;border-radius:50%;background:var(--sun);box-shadow:0 0 40px 14px var(--sun),0 0 140px 60px var(--sunglow)}
+.clouds{inset:0;opacity:calc(var(--day) * .75)}
+.cloud{position:absolute;height:26px;border-radius:50%;background:#fff;filter:blur(9px);animation:cloud var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes cloud{from{transform:translateX(-400px)}to{transform:translateX(1400px)}}
 
-/* ================= GROUND & ROAD ================= */
-.ground{left:0;top:430px;width:1280px;height:290px;background:linear-gradient(180deg,#0e0b14 0%,#09080c 100%)}
-.lot{left:120px;top:500px;width:900px;height:90px;border-radius:50%;
-  background:radial-gradient(ellipse at center,#1b1a1f 0%,#121117 55%,transparent 72%)}
-.road{left:0;top:0;width:1280px;height:720px}
-.fog{left:-400px;top:395px;width:2080px;height:90px;opacity:.35;filter:blur(8px);
-  background:repeating-linear-gradient(90deg,rgba(150,130,190,.0) 0 120px,rgba(150,130,190,.35) 220px,rgba(150,130,190,0) 380px);
-  animation:fog 60s linear infinite}
+/* ================= FOREST ================= */
+.fog{left:-400px;top:395px;width:2080px;height:90px;opacity:calc(.35 - var(--day) * .3);filter:blur(8px);
+  background:repeating-linear-gradient(90deg,rgba(150,130,190,0) 0 120px,rgba(150,130,190,.35) 220px,rgba(150,130,190,0) 380px);
+  -webkit-mask:linear-gradient(transparent,#000 50%,transparent);mask:linear-gradient(transparent,#000 50%,transparent);animation:fog 60s linear infinite}
 @keyframes fog{to{transform:translateX(380px)}}
+.sway{overflow:visible;transform-origin:50% 96%;animation:sway var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}
+
+/* ================= ANIMALS ================= */
+.critter{position:absolute;left:0;top:0;transform-origin:0 0}
+.deer svg{position:absolute;left:-34px;top:-64px;width:72px;height:66px;overflow:visible}
+.rabbit svg{position:absolute;left:-12px;top:-20px;width:24px;height:22px;overflow:visible}
+.neck{transform-origin:10px -27px;transition:transform .9s ease-in-out}
+.grazing .neck{transform:rotate(112deg);animation:nibble 1.1s 1s ease-in-out infinite}
+@keyframes nibble{50%{transform:rotate(106deg)}}
+.deer .front,.looking .side{display:none}.looking .front{display:inline}
+.tail{transform-origin:-14px -28px;animation:tail 4s infinite}@keyframes tail{0%,88%,94%,100%{transform:none}91%,97%{transform:rotate(38deg)}}
+.legs path{transform-box:fill-box;transform-origin:50% 0}
+.walking .legs path{animation:leg .8s ease-in-out infinite alternate}
+.walking .legs path:nth-child(2),.walking .legs path:nth-child(3){animation-delay:-.8s}
+@keyframes leg{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.hopping .hopper{animation:hop .42s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-6px) rotate(-7deg)}}
+#birds svg{position:absolute;width:20px;height:12px;overflow:visible;animation:flap .55s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(-.5)}}
+.butterfly{width:8px;height:6px;opacity:calc(var(--day) * 3 - 2);animation:flutter var(--d) ease-in-out infinite}
+.butterfly i{position:absolute;top:0;width:4px;height:6px;border-radius:60% 60% 40% 40%;transform-origin:100% 50%;animation:wing .22s linear infinite alternate}
+.butterfly i+i{left:4px;transform-origin:0 50%}@keyframes wing{to{transform:scaleX(.2)}}
+@keyframes flutter{0%,100%{transform:none}20%{transform:translate(18px,-16px)}40%{transform:translate(34px,4px)}60%{transform:translate(12px,12px)}80%{transform:translate(-14px,-8px)}}
+.flies{opacity:calc(1 - var(--day) * 2)}
+.flies i{position:absolute;width:3px;height:3px;border-radius:50%;background:#eaff8a;box-shadow:0 0 6px 2px rgba(214,255,90,.7);opacity:0;animation:firefly var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes firefly{0%,100%{opacity:0;transform:none}35%{opacity:1}50%{opacity:.1;transform:translate(var(--x),var(--y))}65%{opacity:.9}}
+#watchers{display:none}.at3 #watchers{display:block}
+#watchers b{position:absolute;display:flex;gap:6px;animation:watch 6s steps(1) infinite;animation-delay:var(--dl)}
+#watchers i{width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.7)}
+@keyframes watch{0%,100%{opacity:1}30%{opacity:0}33%{opacity:1}62%{opacity:0}80%{opacity:1}}
+.at3 .deer .eye{fill:#fff}
 
 /* ================= STORE ================= */
-.store{left:700px;top:338px;width:260px;height:190px;background:linear-gradient(180deg,#2c2733,#1c1922);border-top:6px solid #3d3646}
-.store .bricks{position:absolute;inset:0;opacity:.25;
-  background:repeating-linear-gradient(0deg,transparent 0 13px,#000 13px 14px),
-             repeating-linear-gradient(90deg,transparent 0 27px,#000 27px 28px)}
-.martsign{left:24px;top:12px;width:150px;height:30px;background:#141118;border:2px solid #3b3445;
-  color:#3e3a2a;font-size:20px;line-height:26px;text-align:center;letter-spacing:2px;white-space:nowrap;overflow:hidden}
-.window{left:14px;top:58px;width:160px;height:92px;overflow:hidden;border:4px solid #3b3445;
-  background:linear-gradient(180deg,#e6ffd8 0%,#bfe8b4 100%);animation:winbuzz 9s steps(1) infinite}
-.window .shelf{position:absolute;left:8px;right:8px;height:10px;background:#7da77a;border-bottom:3px solid #5e815c}
-.window .poster{position:absolute;right:8px;top:8px;width:26px;height:32px;background:#f4ffe6;border:1px solid #333;
-  font-size:7px;line-height:7px;text-align:center;color:#111;padding-top:2px}
-.window .poster::after{content:"";position:absolute;left:8px;top:13px;width:9px;height:9px;border-radius:50%;background:#111;
-  box-shadow:0 9px 0 3px #111}
-.open{left:20px;top:10px;font-size:26px;color:#ff3b5c;letter-spacing:2px;
-  text-shadow:0 0 6px #ff3b5c,0 0 14px #ff3b5c;animation:neon 5s steps(1) infinite}
-.door{left:192px;top:58px;width:54px;height:132px;background:linear-gradient(180deg,#cdeec2,#9fcb98);border:4px solid #3b3445}
-.door::after{content:"";position:absolute;left:6px;right:6px;top:60px;height:5px;background:#555}
-@keyframes winbuzz{0%,100%{filter:none}43%{filter:brightness(.55)}44%{filter:none}71%{filter:brightness(.7)}72%{filter:none}}
-@keyframes neon{0%,100%{opacity:1}12%{opacity:.25}13%{opacity:1}14%{opacity:.2}16%{opacity:1}63%{opacity:.4}64%{opacity:1}}
-.winglow{left:690px;top:390px;width:290px;height:200px;
-  background:radial-gradient(ellipse at 45% 30%,rgba(210,255,190,.22),transparent 65%)}
+.window{left:718px;top:406px;width:152px;height:84px;overflow:hidden;animation:winbuzz 9s steps(1) infinite}
+.window svg,.door svg,.pump svg,.sign svg{display:block;width:100%;height:100%;overflow:visible}
+.door{left:896px;top:406px;width:46px;height:121px}
+@keyframes winbuzz{0%,100%{opacity:1}43%{opacity:.7}44%{opacity:1}71%{opacity:.8}72%{opacity:1}}
+.lunch{display:none}.lunchtime .lunch{display:inline}.lunchtime #wclark,.unlocked .padlock{display:none}
+.door.rattle{animation:rattle .09s linear 5 alternate}@keyframes rattle{from{transform:translateX(-2px) rotate(-.4deg)}to{transform:translateX(2px) rotate(.4deg)}}
+.winglow{left:700px;top:390px;width:290px;height:200px;background:radial-gradient(ellipse at 45% 30%,rgba(255,226,160,.28),transparent 65%)}
 
 /* ================= VENDING MACHINE ================= */
 .vend{left:972px;top:432px;width:52px;height:94px;background:#1d0f2e;border:3px solid #0c0614;border-radius:3px}
@@ -55,17 +78,17 @@
 .vend .btns{position:absolute;right:3px;top:8px;width:9px;height:40px;
   background:repeating-linear-gradient(180deg,#ff3fa4 0 4px,transparent 4px 8px)}
 .vend .slot{position:absolute;left:4px;bottom:4px;width:38px;height:9px;background:#000}
+#icebox{left:732px;top:476px;width:74px;height:54px}#icebox svg{display:block;width:100%;height:100%;overflow:visible}
+#snackbox{left:824px;top:438px;width:48px;height:92px}#snackbox svg{display:block;width:100%;height:100%}
 .vendglow{left:930px;top:420px;width:140px;height:150px;background:radial-gradient(ellipse,rgba(182,255,106,.22),transparent 65%)}
 @keyframes vend{0%,100%{filter:none}50%{filter:brightness(1.25)}51%{filter:none}}
 
 /* ================= CANOPY ================= */
-.pillar{top:292px;width:18px;height:250px;background:linear-gradient(90deg,#4a4653,#77727f 40%,#3a3642)}
-.fascia{left:200px;top:248px;width:500px;height:40px;background:linear-gradient(180deg,#e9e7df,#c9c6bc);
-  border-bottom:7px solid #6fbf2a;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
-  color:#3f7314;font-size:30px;letter-spacing:3px}
-.fascia small{font-size:14px;letter-spacing:1px;color:#777}
-.under{left:206px;top:288px;width:488px;height:10px;background:#55515c}
-.panel{top:291px;width:70px;height:6px;background:#fffbe8;box-shadow:0 0 18px 6px rgba(240,255,220,.9)}
+.fascia{left:176px;top:248px;width:524px;height:42px;display:flex;align-items:center;justify-content:space-between;padding:3px 16px 16px 18px;white-space:nowrap;
+  background:linear-gradient(180deg,#faf5e6 26px,#d8612a 26px 31px,#e2a92e 31px 36px,#4d8a2a 36px);color:#4d8a2a;
+  font:700 23px/26px "Nimbus Sans","Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;letter-spacing:1.5px}
+.fascia small{font-size:10.5px;letter-spacing:.4px;color:#7a6f60}
+.panel{top:290px;width:70px;height:6px;background:#fffbe8;box-shadow:0 0 18px 6px rgba(240,255,220,.9)}
 .cone{top:296px;width:240px;height:250px;margin-left:-120px;
   clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
   background:linear-gradient(180deg,rgba(235,255,215,.42),rgba(235,255,215,.04) 90%)}
@@ -75,14 +98,7 @@
 @keyframes bad{0%,100%{opacity:1}22%{opacity:.15}23%{opacity:1}24%{opacity:.3}26%{opacity:1}
   61%{opacity:.5}62%{opacity:1}88%{opacity:.1}89%{opacity:1}90%{opacity:.2}93%{opacity:1}}
 
-/* pumps */
-.island{top:528px;width:96px;height:14px;background:#2d2a33;border-top:3px solid #c7c3b6}
-.pump{top:440px;width:44px;height:90px;background:linear-gradient(90deg,#c9c6bc,#efede6 50%,#b5b1a6);border-radius:4px 4px 0 0}
-.pump .scr{position:absolute;left:7px;top:10px;width:30px;height:16px;background:#0b1a0b;color:#8bff5a;font-size:13px;line-height:16px;text-align:center}
-.pump .num{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:22px;color:#3f7314}
-.pump .stripe{position:absolute;left:0;right:0;top:58px;height:6px;background:#6fbf2a}
-.pump .ooo{position:absolute;left:3px;top:36px;width:38px;background:#d81b2c;color:#fff;font-size:10px;line-height:10px;text-align:center;transform:rotate(-8deg);padding:1px 0}
-.hose{top:458px;width:16px;height:40px;border:3px solid #111;border-left:none;border-radius:0 12px 12px 0}
+.pump{top:439px;width:64px;height:90px;filter:brightness(calc(.72 + .28 * var(--day)))}
 
 /* moths */
 .moth{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff8d8;box-shadow:0 0 3px #fff;
@@ -91,22 +107,23 @@
   50%{transform:rotate(180deg) translateX(calc(var(--r) * .6)) rotate(-180deg) translateY(6px)}
   100%{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg) translateY(0)}}
 
-/* ================= PRICE SIGN ================= */
-.signpole{left:92px;top:270px;width:14px;height:290px;background:linear-gradient(90deg,#3a3642,#6a6573,#2e2b35)}
-.sign{left:28px;top:96px;width:142px;height:182px;background:#141118;border:4px solid #3b3445;padding:6px}
-.sign .head{height:40px;background:#e9e7df;color:#3f7314;font-size:30px;line-height:40px;text-align:center;letter-spacing:0;white-space:nowrap;overflow:hidden}
-.sign .head span.dead{animation:dead 4s steps(1) infinite}
-@keyframes dead{0%,100%{color:#3f7314}30%{color:#bdbab0}31%{color:#3f7314}32%{color:#bdbab0}60%{color:#bdbab0}62%{color:#3f7314}}
-.sign .row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;color:#d9d6cc;font-size:16px}
-.sign .led{color:#ff3b3b;font-size:26px;text-shadow:0 0 6px #ff2020;background:#0a0000;padding:0 4px;min-width:62px;text-align:right}
+/* ================= SIGNS AND PHONE ================= */
+.signpole{left:92px;top:270px;width:14px;height:290px;background:linear-gradient(90deg,#cfc7b4 10px,#b0a999 10px)}
+.sign{left:26px;top:94px;width:146px;height:186px}
+#board{left:702px;top:540px;width:130px;height:94px}
+@media(max-width:700px) and (orientation:portrait){#board{display:none}} /* the logo covers it there */
+#booth{left:20px;top:424px;width:54px;height:122px}
+.bulb{opacity:calc((1 - var(--day)) * .8);animation:bulb 11s steps(1) infinite}
+@keyframes bulb{0%,100%{visibility:visible}37%{visibility:hidden}37.6%{visibility:visible}38.4%{visibility:hidden}39%{visibility:visible}82%{visibility:hidden}82.5%{visibility:visible}}
+#booth .cap{opacity:var(--day)}
+.boothglow{left:-63px;top:440px;width:220px;height:170px;background:radial-gradient(ellipse at 50% 45%,rgba(225,245,210,.34),transparent 66%);opacity:calc(1 - var(--day))}
 
 /* ================= POWER STATES ================= */
 .light{transition:opacity .05s}
-.scene.off .light{opacity:0!important}
-.darkness{inset:0;background:radial-gradient(ellipse 760px 330px at 560px 440px,rgba(0,0,0,.86),rgba(0,0,0,.6) 60%,rgba(0,0,0,.25) 100%);
-  opacity:0;pointer-events:none;transition:opacity .05s}
-.scene.off .darkness{opacity:1}
-.scene.off .fascia,.scene.off .pump,.scene.off .pillar,.scene.off .island,.scene.off .open,.scene.off .window,.scene.off .door,.scene.off .sign .head,.scene.off .sign .led,.scene.off .pump .scr{filter:brightness(.12)!important;animation-play-state:paused}
+.scene.off .light,.scene.off .bulb,.scene.off .boothglow,.scene.off .lamp{opacity:0!important}
+.darkness{inset:0;background:radial-gradient(ellipse 760px 330px at 560px 440px,rgba(0,0,0,.86),rgba(0,0,0,.6) 60%,rgba(0,0,0,.25) 100%);opacity:0;pointer-events:none;transition:opacity .05s}
+.scene.off .darkness{opacity:calc(1 - var(--day) * .45)}
+.scene.off :is(.building,.bright,.sign,.fascia,.window,.door,.pump){filter:brightness(.16)!important;animation-play-state:paused}
 
 /* ================= THE FIGURE ================= */
 .fig{position:absolute;width:44px;height:110px;transform-origin:0 0;opacity:0;pointer-events:none}
@@ -125,23 +142,27 @@
 .winfig .e i{width:3px;height:3px;border-radius:50%;background:#fff}
 .winfig.show{opacity:.95}
 
-/* ================= LIVE BACKGROUND ================= */
-.note{display:none;position:absolute;left:5px;top:16px;width:36px;padding:3px 0;background:#fffdf0;color:#222;font-size:9px;line-height:9px;text-align:center;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.4)}
-.scene.off .note{filter:brightness(.15)}
-.t-break .note{display:block}
-.t-closing .open{left:12px;font-size:22px}
-
-/* the sky and the daylight; the colors and --day (0 night, 1 day) are set by the clock in the script */
-.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 80%,var(--sky4) 100%)}
-#stars{opacity:var(--stars)}
-.moon{left:0;top:0;opacity:calc(var(--stars) * .85)}
-.sun{left:0;top:0;width:64px;height:64px;border-radius:50%;background:var(--sun);box-shadow:0 0 40px 14px var(--sun),0 0 140px 60px var(--sunglow)}
-.clouds{inset:0;opacity:calc(var(--day) * .75)}
-.cloud{position:absolute;height:26px;border-radius:50%;background:#fff;filter:blur(9px);animation:cloud var(--d) linear infinite;animation-delay:var(--dl)}
-@keyframes cloud{from{transform:translateX(-400px)}to{transform:translateX(1400px)}}
-.ground{background:linear-gradient(180deg,var(--ground1),var(--ground2))}
-.lot{background:radial-gradient(ellipse at center,var(--lot1) 0%,var(--lot2) 55%,transparent 72%)}
-.store{background:linear-gradient(180deg,var(--store1),var(--store2));border-top-color:var(--store3)}
-.fog{opacity:calc(.35 - var(--day) * .3)}
 .cone,.pool,.winglow,.vendglow,#moths{filter:opacity(calc(1 - var(--day) * .92))}
-.scene.off .darkness{opacity:calc(1 - var(--day) * .45)}
+
+/* ================= OUT BACK ================= */
+#signpost{left:1022px;top:468px;width:60px;height:52px}#signpost svg{display:block;width:100%;height:100%}
+#picnic .sky{bottom:300px}
+#picnic .abs:not(.hot),.flies{pointer-events:none}
+.wallhot{top:266px;width:96px;height:284px}.wallhot:hover,.wallhot:focus-visible{outline:4px solid #c8ff7a;outline-offset:2px;filter:none!important} /* the restroom doors */
+#tofront{display:none}.outback #tofront{display:block;position:fixed;left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));z-index:4}
+.outback .marquee{display:none}
+body.outback:not(.inside) .speech{top:auto;bottom:max(28px,env(safe-area-inset-bottom))}
+@media(max-width:1000px){body.outback:not(.inside) .speech{bottom:92px}}
+.walllamp{left:380px;top:256px;width:28px;height:28px;border-radius:50%;background:#fff3c8;border:4px solid #77736c;box-shadow:0 0 calc((1 - var(--day))*60px) calc((1 - var(--day))*24px) rgba(255,232,170,.55)}
+#pwalk{position:absolute;left:686px;top:246px;width:230px;height:241px;isolation:isolate}
+.lunchtime #pwalk,.goodbye #pwalk{display:block}
+#pclark{inset:0;width:100%;height:100%}#pclark:hover{transform:none}
+#pclark .legs{opacity:0}#pclark .legs g{transform-origin:125px 285px}#pclark .carried{display:none}.goodbye #pclark .carried{display:inline}.goodbye #b-table .pail,.goodbye #pclark .hint{display:none}
+.goodbye #pclark{pointer-events:none}@keyframes stride{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.arms{animation:bite 9s ease-in-out infinite}@keyframes bite{0%,70%,100%{transform:none}76%,82%{transform:translateY(-20px)}}
+.goodbye .arms{display:none}
+#pwalk.standing{transition:transform .9s ease-out;transform:translateY(-34px)}#pwalk.standing .legs,#pwalk.leaving .legs{opacity:1}
+#pwalk.leaving{transition:transform 5.2s linear;transform:translate(-520px,-34px) scale(.92)}
+#pwalk.leaving #pclark{animation:trudge .8s ease-in-out infinite}@keyframes trudge{50%{transform:translateY(-5px) rotate(-.8deg)}}
+#pwalk.leaving .legs g{animation:stride .8s ease-in-out infinite alternate}#pwalk.leaving .legs g+g{animation-delay:-.8s}
+.pail,.openpail{display:none}.lunchtime .pail,.at3 .pail{display:inline}.at3 .openpail{display:inline}.at3 .shutpail{display:none}
